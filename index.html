@@ -261,7 +261,8 @@ details.alt summary{cursor:pointer;text-decoration:underline}
 <script src="livres.js"></script>
 <script>
 (function(){
-  const B = window.BOUTIQUE, L = window.LIVRES;
+  const B = window.BOUTIQUE, modeTest = new URLSearchParams(location.search).has('test'),
+    L = window.LIVRES.filter(b => !b.test || modeTest);
   const $ = s => document.querySelector(s);
   const eur = n => n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
   const byId = id => L.find(b => b.id === id);
