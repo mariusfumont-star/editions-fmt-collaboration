@@ -1,0 +1,144 @@
+/* =====================================================================
+   CATALOGUE — c'est le seul fichier à modifier pour gérer la boutique.
+   - prixLivre  : prix payé par le client, envoi postal compris.
+   - prixAuteur : prix en main propre ; c'est aussi le prix des livres
+                  suivants dans un même envoi (une seule enveloppe).
+   - prixAmazon : prix sur Amazon, pour mémoire (non affiché).
+   - stripe     : lien de paiement Stripe du livre (vide = commande par mail).
+   - image      : couverture dans le dossier img/ (vide = couverture dessinée).
+   - video      : vidéo de présentation (format vertical) dans le dossier video/.
+   - disponible : false = non commandable ; etat = texte affiché à la place
+                  (par défaut « Bientôt disponible »).
+   ===================================================================== */
+window.BOUTIQUE = {
+  contact: "fmt.collaboration@gmail.com",
+  amazon: "https://www.amazon.fr/stores/Gr%C3%A9gory-FUMONT/author/B0HQDBXP1X/allbooks",
+  livraison: "Envoi en lettre suivie partout en France métropolitaine. Pour plusieurs livres, une seule enveloppe : seul le premier livre est au prix livré, les suivants au prix auteur.",
+  mainPropre: "Remise en main propre gratuite, au prix auteur, selon possibilité : le lieu et l'heure sont convenus avec l'auteur.",
+};
+
+window.LIVRES = [
+  {
+    id: "cri-d-un-fils",
+    titre: "Le cri d'un fils",
+    sousTitre: "Un héritage, une foi, une destinée",
+    categorie: "Vie chrétienne",
+    format: "Broché · A5 · 98 pages",
+    prixLivre: 14.90, prixAuteur: 11.90, prixAmazon: 12.95,
+    stripe: "", image: "img/cri.jpg", disponible: true,
+    video: "video/cri-d-un-fils-reel.mp4", videoImage: "video/cri-d-un-fils-reel.jpg",
+    accroche: "Entre transmission, foi et appel intérieur, la voix d'un fils se lève.",
+    description: "Un texte sur ce que l'on reçoit, ce que l'on porte et la destinée qui se dessine lorsque la foi devient un chemin. Un livre personnel et profond sur l'héritage spirituel qu'un père transmet et sur l'appel qu'un fils découvre.",
+  },
+  {
+    id: "une-vie-d-impact",
+    titre: "Une vie d'impact",
+    sousTitre: "par l'intimité avec Dieu",
+    categorie: "Vie chrétienne",
+    format: "Broché · A5",
+    prixLivre: null, prixAuteur: null, prixAmazon: 9.99,
+    stripe: "", image: "img/une-vie-d-impact.jpg", disponible: false, etat: "Nouvelle édition à venir",
+    bandeau: "Nouvelle édition enrichie à venir",
+    accroche: "L'impact naît de l'intimité.",
+    description: "À partir de cinq scènes du livre des Actes (la Pentecôte, Pierre et Jean, l'envoi de Paul et Barnabas, Étienne, Pierre et Corneille), ce livre montre que l'influence de l'Église primitive était le débordement de sa communion avec Dieu. Chaque chapitre se termine par une question de réflexion et des lignes pour noter le fruit de sa méditation. Une nouvelle édition enrichie est à venir : elle ajoute douze mois de méditations pour croître dans l'intimité avec Dieu, la direction de l'intercession et un journal d'intimité.",
+  },
+  {
+    id: "heros-pas-parfaits",
+    titre: "Les héros n'étaient pas parfaits",
+    sousTitre: "12 personnages de la Bible qui ont vécu ce que tu vis",
+    categorie: "Jeunesse et BD",
+    format: "Broché · A5 · 12-15 ans",
+    prixLivre: 13.90, prixAuteur: 9.90, prixAmazon: null,
+    stripe: "", image: "img/heros-pas-parfaits.jpg", disponible: true,
+    accroche: "Joseph a été trahi. David était trop petit. Gédéon avait peur. Jonas a fui. Pierre a renié son meilleur ami. Et pourtant, Dieu a écrit avec eux les plus belles pages de l'histoire.",
+    description: "Dans ce livre, les ados rencontrent 12 personnages de la Bible qui ont vécu ce qu'ils vivent : la pression du groupe, le rejet, la peur de parler, le sentiment de ne pas être à la hauteur. Pour chaque héros : son histoire racontée simplement, « Et toi ? » pour faire le lien avec sa vie, un verset à retenir et 3 questions, et un défi de 7 jours à relever. Joseph, David, Daniel, Esther, Gédéon, Samuel, la petite servante, Ruth, Jonas, Myriam, Pierre, Timothée. Un héros par semaine, trois mois pour changer.",
+  },
+  {
+    id: "nativite-bd",
+    titre: "La Nativité",
+    sousTitre: "De l'annonce de l'ange à la naissance de Jésus — Bande dessinée",
+    categorie: "Jeunesse et BD",
+    format: "Broché · A4 · couleur",
+    prixLivre: 13.90, prixAuteur: 9.50, prixAmazon: null,
+    stripe: "", image: "img/nativite-bd.jpg", disponible: true,
+    accroche: "Le récit de Noël en bande dessinée, fidèle à la Bible.",
+    description: "De la visite de l'ange Gabriel à Marie jusqu'à la naissance de Jésus, avec les bergers, les mages et la colère d'Hérode : le récit de la Nativité raconté en bande dessinée, en couleur, fidèlement au texte biblique, d'après Luc 1-2 et Matthieu 1-2.",
+  },
+  {
+    id: "coloriage-at",
+    titre: "Mes histoires de la Bible à colorier",
+    sousTitre: "Volume 1 — Ancien Testament",
+    categorie: "Coloriage",
+    format: "Broché · 21,6 × 27,9 cm · 4-8 ans",
+    prixLivre: 12.90, prixAuteur: 9.50, prixAmazon: 9.99,
+    stripe: "", image: "img/coloriage-at.jpg", disponible: true,
+    accroche: "Découvre, lis et colorie !",
+    description: "Suis Noé, Moïse, David, Daniel et bien d'autres héros de l'Ancien Testament ! 20 histoires racontées simplement, avec des dialogues dans des bulles, un verset à retenir, une question pour échanger en famille et une grande page à colorier pour chaque récit.",
+  },
+  {
+    id: "coloriage-nt",
+    titre: "Mes histoires de la Bible à colorier",
+    sousTitre: "Volume 2 — Nouveau Testament",
+    categorie: "Coloriage",
+    format: "Broché · 21,6 × 27,9 cm · 4-8 ans",
+    prixLivre: 12.90, prixAuteur: 9.50, prixAmazon: 9.99,
+    stripe: "", image: "img/coloriage-nt.jpg", disponible: true,
+    accroche: "Découvre, lis et colorie !",
+    description: "La naissance de Jésus, ses miracles, ses paraboles et la joie de sa résurrection : 20 histoires du Nouveau Testament racontées simplement, avec un verset à retenir, une question pour échanger en famille et une grande page à colorier où les personnages parlent.",
+  },
+  {
+    id: "heros-coloriage",
+    titre: "Les héros à colorier",
+    sousTitre: "12 héros de la Bible",
+    categorie: "Coloriage",
+    format: "Broché · A4 · 4-8 ans",
+    prixLivre: null, prixAuteur: null, prixAmazon: null,
+    stripe: "", image: "img/heros-coloriage.jpg", disponible: false,
+    accroche: "Colorie les héros de la Bible !",
+    description: "Joseph, David, Esther, Jonas, Pierre… Les enfants découvrent 12 héros de la Bible qui n'étaient pas parfaits, mais qui ont fait confiance à Dieu. Dans ce livre : 12 grands coloriages, un par page ; une histoire simple et un verset par héros ; des petites activités « À toi ! » ; une prière et 2 pages à dessiner.",
+  },
+  {
+    id: "nativite-coloriage",
+    titre: "La Nativité à colorier",
+    sousTitre: "16 coloriages de la naissance de Jésus",
+    categorie: "Coloriage",
+    format: "Broché · A4 · 4-8 ans",
+    prixLivre: 12.90, prixAuteur: 9.50, prixAmazon: null,
+    stripe: "", image: "img/nativite-coloriage.jpg", disponible: true,
+    accroche: "Colorie la plus belle histoire de Noël !",
+    description: "De la visite de l'ange Gabriel à Marie jusqu'aux cadeaux des mages, les enfants revivent la naissance de Jésus en coloriant 16 grandes images fidèles à la Bible. Dans ce livre : 16 grands coloriages, un par page ; une phrase simple et un verset par image ; des petites activités « À toi ! » ; une prière de Noël et 2 pages à dessiner.",
+  },
+  {
+    id: "francais-6e",
+    titre: "Le français avec la Bible",
+    sousTitre: "6ème — Grammaire, vocabulaire, orthographe",
+    categorie: "Scolaire",
+    format: "Broché · 21,6 × 27,9 cm · couleur",
+    prixLivre: 19.90, prixAuteur: 16.90, prixAmazon: 17.92,
+    stripe: "", image: "img/francais-6e.jpg", disponible: true,
+    accroche: "Apprendre le français en lisant la Parole.",
+    description: "Un cahier complet pour la classe de 6ème, à la maison comme en classe : grammaire, conjugaison, orthographe et vocabulaire, uniquement à partir de textes de la Bible. Dans chacun des 24 chapitres : une leçon claire, cinq exercices progressifs, une dictée, un mot du jour et une pensée pour méditer. Trois bilans et tous les corrigés à la fin du livre.",
+  },
+  {
+    id: "francais-5e",
+    titre: "Le français avec la Bible",
+    sousTitre: "5ème — Grammaire, vocabulaire, orthographe",
+    categorie: "Scolaire",
+    format: "Broché · 21,6 × 27,9 cm · couleur",
+    prixLivre: 19.90, prixAuteur: 16.90, prixAmazon: 17.92,
+    stripe: "", image: "img/francais-5e.jpg", disponible: true,
+    accroche: "Apprendre le français en lisant la Parole.",
+    description: "Le cahier de la classe de 5ème : grammaire, conjugaison, orthographe et vocabulaire à partir de textes de la Bible. 24 chapitres avec leçon, exercices progressifs, dictée, mot du jour et pensée à méditer, trois bilans et tous les corrigés.",
+  },
+  {
+    id: "francais-4e",
+    titre: "Le français avec la Bible",
+    sousTitre: "4ème — Grammaire, vocabulaire, orthographe",
+    categorie: "Scolaire",
+    format: "Broché · 21,6 × 27,9 cm · couleur",
+    prixLivre: 19.90, prixAuteur: 16.90, prixAmazon: 17.92,
+    stripe: "", image: "img/francais-4e.jpg", disponible: true,
+    accroche: "Apprendre le français en lisant la Parole.",
+    description: "Le cahier de la classe de 4ème : grammaire, conjugaison, orthographe et vocabulaire à partir de textes de la Bible. 24 chapitres avec leçon, exercices progressifs, dictée, mot du jour et pensée à méditer, trois bilans et tous les corrigés.",
+  },
+];

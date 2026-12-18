@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les livres de Grégory FUMONT</title>
+<meta name="claude:search" content="Boutique en ligne des livres de l auteur Grégory FUMONT, vendus directement par l auteur. On parcourt le catalogue par catégorie (vie chrétienne, BD, coloriage, scolaire), on ouvre la fiche d un livre et on ajoute au panier avant de commander. Ton bleu nuit et doré, couvertures en vitrine, comme une petite librairie d auteur.">
+<meta name="description" content="Achetez les livres de Grégory FUMONT directement auprès de l'auteur : vie chrétienne, bandes dessinées, coloriages bibliques et cahiers de français. Envoi postal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1E2A4A; --navy-2:#2C3B63; --gold:#C07A2C; --gold-soft:#E8D3B4;
+  --paper:#FBF7F0; --card:#FFFFFF; --ink:#2B2B2B; --muted:#6B6B6B; --line:#E7DFD2;
+  --ok:#2F6B4F; --shadow:0 10px 30px rgba(30,42,74,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Lora,Georgia,serif}
+a{color:var(--navy)}
+img{max-width:100%;display:block}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.sans{font-family:Poppins,system-ui,sans-serif}
+.kicker{font:600 12px/1 Poppins,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+
+/* En-tête */
+header{position:sticky;top:0;z-index:20;background:rgba(251,247,240,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--navy)}
+.mark{width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 15px Lora,serif;letter-spacing:.02em;flex:none}
+.brand b{display:block;font:700 16px/1.1 Lora,serif}
+.brand .ed{font:700 17px/1.2 Lora,serif;color:var(--navy)}
+nav{display:flex;align-items:center;gap:22px}
+nav a.l{font:500 14px Poppins,sans-serif;text-decoration:none;color:var(--navy)}
+nav a.l:hover{color:var(--gold)}
+.cartbtn{position:relative;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:999px;padding:9px 16px;font:500 14px Poppins,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.cartbtn:hover{background:var(--navy-2)}
+.count{background:var(--gold);color:#fff;border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 6px}
+@media (max-width:720px){nav a.l{display:none}.brand .ed{font-size:15px}}
+
+/* Accueil */
+.hero{padding:64px 0 48px;position:relative;overflow:hidden}
+.hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font:700 clamp(34px,5vw,54px)/1.1 Lora,serif;color:var(--navy);margin:14px 0 16px}
+.hero h1 em{color:var(--gold);font-weight:400}
+.hero p.lead{font-size:18px;color:#444;max-width:560px;margin:0 0 26px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 22px;font:500 15px Poppins,sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:.15s}
+.btn.primary{background:var(--gold);color:#fff}
+.btn.primary:hover{background:#A8661F}
+.btn.ghost{border-color:var(--navy);color:var(--navy);background:transparent}
+.btn.ghost:hover{background:var(--navy);color:#fff}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.perks{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;font:400 14px Poppins,sans-serif;color:var(--navy)}
+.perks span::before{content:"✦";color:var(--gold);margin-right:8px}
+.stack{position:relative;height:400px}
+.stack img,.stack .gen{position:absolute;width:210px;border-radius:4px;box-shadow:var(--shadow)}
+.stack .s1{left:4%;top:40px;transform:rotate(-7deg)}
+.stack .s2{left:30%;top:0;z-index:2}
+.stack .s3{left:56%;top:50px;transform:rotate(6deg)}
+.stack .gen{height:auto}
+@media (max-width:860px){.hero .grid{grid-template-columns:1fr}.stack{height:300px}.stack img,.stack .gen{width:160px}}
+
+/* Catalogue */
+section{padding:56px 0}
+.head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.head h2{font:700 34px/1.15 Lora,serif;color:var(--navy);margin:8px 0 0}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:8px 15px;font:500 13px Poppins,sans-serif;cursor:pointer}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:30px 24px}
+.book{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;transition:.18s}
+.book:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.cover{aspect-ratio:3/4;display:grid;place-items:center;background:#F3EDE3;border-radius:6px;overflow:hidden;cursor:pointer;margin-bottom:14px}
+.cover img{width:100%;height:100%;object-fit:contain}
+.cover{position:relative}
+.band{position:absolute;left:0;right:0;bottom:14%;background:var(--gold);color:#fff;text-align:center;font:600 12px/1.3 Poppins,sans-serif;letter-spacing:.03em;padding:8px 10px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.band small{display:block;font:italic 400 11px Lora,serif;letter-spacing:0;opacity:.95}
+.gen{aspect-ratio:3/4.1;width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:12% 10%;color:#fff;text-align:center;border-radius:2px}
+.gen .gt{font:700 clamp(17px,2.2vw,22px)/1.15 Lora,serif}
+.gen .gs{font:italic 400 13px/1.35 Lora,serif;margin-top:10px;opacity:.95}
+.gen .ga{font:500 9.5px Poppins,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.gen .gr{width:38px;height:2px;margin:14px auto 0}
+.cat{font:500 11px Poppins,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.book h3{font:700 18px/1.25 Lora,serif;color:var(--navy);margin:6px 0 2px;cursor:pointer}
+.book .st{font:italic 14px/1.35 Lora,serif;color:var(--muted);margin:0 0 12px}
+.price{margin-top:auto;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price .p{font:600 20px Poppins,sans-serif;color:var(--navy)}
+.price .u{font:400 12.5px Poppins,sans-serif;color:var(--muted)}
+.mp{font:500 12.5px Poppins,sans-serif;color:var(--gold);margin-top:2px}
+.modes{display:grid;gap:8px;margin:4px 0 12px}
+.modes label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;cursor:pointer;font:400 13px/1.4 Poppins,sans-serif;color:var(--ink)}
+.modes label b{display:block;font:600 14px Poppins,sans-serif;color:var(--navy)}
+.modes input{margin-top:3px;accent-color:var(--gold);width:16px;height:16px}
+.modes label:has(input:checked){border-color:var(--gold);background:#FFF8EE}
+.sum{display:grid;gap:4px;font:400 13.5px Poppins,sans-serif;color:var(--muted);margin-bottom:6px}
+.sum div{display:flex;justify-content:space-between}
+.price .q{font:500 14px Poppins,sans-serif;color:var(--navy)}
+.book .actions{display:flex;gap:8px;margin-top:12px}
+.book .actions .btn{padding:10px 14px;font-size:13.5px;flex:1;justify-content:center}
+.tag{display:inline-block;background:var(--gold-soft);color:#7A4A14;border-radius:999px;padding:3px 10px;font:500 11px Poppins,sans-serif}
+
+/* Auteur */
+.author{background:var(--navy);color:#E9ECF4}
+.author .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center}
+.author h2{color:#fff;font:700 34px/1.15 Lora,serif;margin:10px 0 16px}
+.author p{color:#D5DAE6}
+.quote{border-left:3px solid var(--gold);padding:6px 0 6px 18px;font:italic 20px/1.5 Lora,serif;color:#fff}
+.quote small{display:block;font:500 11px Poppins,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-top:10px;font-style:normal}
+@media (max-width:860px){.author .grid{grid-template-columns:1fr}}
+
+/* Comment commander */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.step{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px}
+.step .n{font:700 30px Lora,serif;color:var(--gold)}
+.step h3{font:700 18px Lora,serif;color:var(--navy);margin:4px 0 6px}
+.step p{margin:0;color:#555;font-size:15px}
+
+footer{border-top:1px solid var(--line);padding:34px 0 46px;font:400 13.5px/1.7 Poppins,sans-serif;color:var(--muted)}
+footer .grid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* Fenêtres */
+.veil{position:fixed;inset:0;background:rgba(20,26,44,.55);z-index:40;display:none}
+.veil.on{display:block}
+dialog.detail{max-height:calc(100vh - 32px);overflow:auto;border:0;border-radius:14px;padding:0;max-width:860px;width:calc(100% - 32px);box-shadow:0 30px 80px rgba(0,0,0,.3)}
+dialog.detail::backdrop{background:rgba(20,26,44,.55)}
+.dgrid{display:grid;grid-template-columns:.85fr 1.15fr}
+.dgrid .left{background:#F3EDE3;padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.dgrid .left .cover{width:100%;max-width:280px;margin:0;cursor:default}
+.dgrid .right{padding:30px 30px 26px}
+.dgrid h3{font:700 26px/1.2 Lora,serif;color:var(--navy);margin:8px 0 4px}
+.dgrid .st{font:italic 16px Lora,serif;color:var(--muted);margin:0 0 14px}
+.dgrid .acc{font:italic 17px Lora,serif;color:var(--gold);margin:0 0 10px}
+.dgrid .fmt{font:400 13px Poppins,sans-serif;color:var(--muted);margin:14px 0}
+.reel{margin:14px 0 0;width:100%;max-width:230px;text-align:center}
+.reel video{width:100%;aspect-ratio:9/16;border-radius:10px;background:#111;display:block;box-shadow:var(--shadow)}
+.reel figcaption{font:500 12px Poppins,sans-serif;color:var(--gold);margin-top:6px}
+.x{position:absolute;top:10px;right:12px;border:0;background:#fff;border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer;color:var(--navy);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+@media (max-width:720px){.dgrid{grid-template-columns:1fr}.dgrid .left{padding:20px}.dgrid .left .cover{max-width:190px}}
+
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:#fff;z-index:50;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.2)}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+.dh h3{margin:0;font:700 22px Lora,serif;color:var(--navy)}
+.dh button{border:0;background:none;font-size:26px;cursor:pointer;color:var(--navy)}
+.db{flex:none;padding:16px 22px}
+.drawer{overflow-y:auto}
+.dh{position:sticky;top:0;background:#fff;z-index:1}
+.line{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line .mini{width:52px;aspect-ratio:3/4;border-radius:3px;overflow:hidden;background:#F3EDE3}
+.line .mini img{width:100%;height:100%;object-fit:cover}
+.line .mini .gen{padding:0;border-radius:0}
+.line .mini .gen *{display:none}
+.line b{display:block;font:600 14.5px/1.25 Lora,serif;color:var(--navy)}
+.line small{font:400 12px Poppins,sans-serif;color:var(--muted)}
+.qty{display:flex;align-items:center;gap:6px;margin-top:6px}
+.qty button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--navy)}
+.qty span{font:500 13px Poppins,sans-serif;min-width:16px;text-align:center}
+.line .lp{font:600 14px Poppins,sans-serif;color:var(--navy);text-align:right}
+.rm{display:block;border:0;background:none;color:var(--muted);font:12px Poppins,sans-serif;cursor:pointer;margin-top:4px;text-decoration:underline}
+.empty{color:var(--muted);text-align:center;padding:40px 10px;font-style:italic}
+.df{border-top:1px solid var(--line);padding:16px 22px 20px;background:#FCFAF6}
+.tot{display:flex;justify-content:space-between;font:600 16px Poppins,sans-serif;color:var(--navy)}
+.note{font:400 12.5px/1.5 Poppins,sans-serif;color:var(--muted);margin:8px 0 12px}
+form.order{display:grid;gap:8px;margin-bottom:12px}
+form.order input,form.order textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:400 14px Poppins,sans-serif;background:#fff}
+form.order textarea{min-height:58px;resize:vertical}
+form.order .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.df .btn{width:100%;justify-content:center;margin-top:6px}
+.toast:not(.on){visibility:hidden}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;font:500 14px Poppins,sans-serif;z-index:60;transition:.25s;box-shadow:var(--shadow)}
+.toast.on{transform:translateX(-50%)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Accueil">
+      <span class="mark">GF</span>
+      <span class="ed">Éditions FMT Collaboration</span>
+    </a>
+    <nav>
+      <a class="l" href="#livres">Les livres</a>
+      <a class="l" href="#auteur">L'auteur</a>
+      <a class="l" href="#commander">Commander</a>
+      <button class="cartbtn" id="openCart" aria-label="Ouvrir le panier">Panier <span class="count" id="count">0</span></button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap grid">
+      <div>
+        <span class="kicker">Vente directe de l'auteur</span>
+        <h1>Des livres pour grandir <em>dans la foi</em>, à tout âge</h1>
+        <p class="lead">Vie chrétienne, bandes dessinées, coloriages bibliques et cahiers de français : commandez les livres de Grégory FUMONT directement auprès de lui : livrés chez vous ou remis en main propre selon possibilité, et dédicacés si vous le souhaitez.</p>
+        <a class="btn primary" href="#livres">Découvrir les livres</a>
+        <a class="btn ghost" href="#commander" style="margin-left:8px">Comment commander</a>
+        <div class="perks"><span>Livraison partout en France</span><span>Remise en main propre selon possibilité</span><span>Dédicace sur demande</span></div>
+      </div>
+      <div class="stack" id="stack" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section id="livres" style="padding-top:20px">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="kicker">Le catalogue</span><h2>Les livres</h2></div>
+        <div class="filters" id="filters"></div>
+      </div>
+      <div class="books" id="books"></div>
+    </div>
+  </section>
+
+  <section class="author" id="auteur">
+    <div class="wrap grid">
+      <div class="quote">« Approchez-vous de Dieu, et il s'approchera de vous. »<small>Jacques 4.8</small></div>
+      <div>
+        <span class="kicker">L'auteur</span>
+        <h2>Grégory FUMONT</h2>
+        <p>Grégory FUMONT écrit pour nourrir la foi et transmettre : des livres de méditation, des récits et des bandes dessinées pour les jeunes, des coloriages pour les tout-petits et des cahiers de français construits sur les textes de la Bible.</p>
+        <p>En commandant ici, vous achetez directement auprès de l'auteur et soutenez son travail d'écriture.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="commander">
+    <div class="wrap">
+      <div class="head"><div><span class="kicker">Simple et rapide</span><h2>Comment commander</h2></div></div>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Choisissez vos livres</h3><p>Ajoutez au panier les livres qui vous intéressent. Plusieurs livres partent dans une seule enveloppe.</p></div>
+        <div class="step"><div class="n">2</div><h3>Envoi ou main propre</h3><p>Recevez vos livres par la poste, ou récupérez-les gratuitement auprès de l'auteur, selon possibilité.</p></div>
+        <div class="step"><div class="n">3</div><h3>Payez en toute sécurité</h3><p>Envoyez votre commande : l'auteur vous répond avec un lien de paiement par carte bancaire, via Stripe.</p></div>
+        <div class="step"><div class="n">4</div><h3>Recevez vos livres</h3><p id="shipText">Envoi postal en lettre suivie.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap grid">
+    <div><b style="color:var(--navy)">Éditions FMT Collaboration</b> — Grégory FUMONT, auteur<br>Contact : <a id="mail" href="#"></a></div>
+    <div>Les livres sont aussi disponibles sur <a id="amz" href="#" target="_blank" rel="noopener">Amazon</a>.<br>© <span id="yr"></span> Grégory FUMONT. Tous droits réservés.</div>
+  </div>
+</footer>
+
+<dialog class="detail" id="detail"></dialog>
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" aria-label="Panier">
+  <div class="dh"><h3>Mon panier</h3><button id="closeCart" aria-label="Fermer">×</button></div>
+  <div class="db" id="cartBody"></div>
+  <div class="df" id="cartFoot"></div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script src="livres.js"></script>
+<script>
+(function(){
+  const B = window.BOUTIQUE, L = window.LIVRES;
+  const $ = s => document.querySelector(s);
+  const eur = n => n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+  const byId = id => L.find(b => b.id === id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  $('#mail').textContent = B.contact; $('#mail').href = 'mailto:' + B.contact;
+  $('#amz').href = B.amazon; $('#yr').textContent = new Date().getFullYear();
+  $('#shipText').textContent = B.livraison;
+
+  function coverHTML(b){
+    if (b.image) return `<img src="${b.image}" alt="Couverture : ${esc(b.titre)}" loading="lazy">`;
+    const [bg, ac] = b.couleurs || ['#1E2A4A','#C07A2C'];
+    return `<div class="gen" style="background:linear-gradient(160deg,${bg},${bg}EE 60%,#00000055)">
+      <div><div class="gt">${esc(b.titre)}</div><div class="gr" style="background:${ac}"></div><div class="gs">${esc(b.sousTitre||'')}</div></div>
+      <div class="ga" style="color:${ac}">Grégory FUMONT</div></div>`;
+  }
+  const bandHTML = b => b.bandeau ? `<div class="band">${esc(b.bandeau)}${b.bandeauSous ? `<small>${esc(b.bandeauSous)}</small>` : ''}</div>` : '';
+  function priceHTML(b){
+    if (!b.disponible) return `<div class="price"><span class="tag">${esc(b.etat || 'Bientôt disponible')}</span></div>`;
+    if (b.prixLivre == null) return `<div class="price"><span class="q">Prix sur demande</span></div>`;
+    return `<div class="price"><span class="p">${eur(b.prixLivre)}</span><span class="u">livré chez vous</span></div>
+      <div class="mp">ou ${eur(b.prixAuteur)} en main propre, selon possibilité</div>`;
+  }
+
+  // Couvertures du bandeau
+  const vitrine = ['une-vie-d-impact','cri-d-un-fils','coloriage-at'].map(byId).filter(Boolean);
+  $('#stack').innerHTML = vitrine.map((b,i) => b.image ? `<img class="s${i+1}" src="${b.image}" alt="">` :
+    `<div class="s${i+1}" style="position:absolute;width:210px">${coverHTML(b)}</div>`).join('');
+  $('#stack').querySelectorAll('div.s1,div.s2,div.s3').forEach(d => d.firstElementChild.style.boxShadow = 'var(--shadow)');
+
+  // Filtres
+  const cats = ['Tous', ...new Set(L.map(b => b.categorie))];
+  let current = 'Tous';
+  $('#filters').innerHTML = cats.map(c => `<button class="chip${c===current?' on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+  $('#filters').addEventListener('click', e => {
+    const c = e.target.closest('.chip'); if (!c) return;
+    current = c.dataset.c;
+    document.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === c));
+    renderBooks();
+  });
+
+  function renderBooks(){
+    const list = L.filter(b => current === 'Tous' || b.categorie === current);
+    $('#books').innerHTML = list.map(b => `
+      <article class="book">
+        <div class="cover" data-open="${b.id}">${coverHTML(b)}${bandHTML(b)}</div>
+        <div class="cat">${esc(b.categorie)}</div>
+        <h3 data-open="${b.id}">${esc(b.titre)}</h3>
+        <p class="st">${esc(b.sousTitre||'')}</p>
+        ${priceHTML(b)}
+        <div class="actions">
+          <button class="btn ghost" data-open="${b.id}">Détails</button>
+          <button class="btn primary" data-add="${b.id}" ${b.disponible ? '' : 'disabled'}>Ajouter</button>
+        </div>
+      </article>`).join('');
+  }
+  renderBooks();
+
+  // Fiche détaillée
+  const dlg = $('#detail');
+  function openDetail(id){
+    const b = byId(id); if (!b) return;
+    dlg.innerHTML = `<button class="x" aria-label="Fermer">×</button><div class="dgrid">
+      <div class="left"><div class="cover">${coverHTML(b)}${bandHTML(b)}</div>
+        ${b.video ? `<figure class="reel"><video src="${b.video}" poster="${b.videoImage||''}" controls playsinline preload="none"></video><figcaption>Découvrez le livre en vidéo</figcaption></figure>` : ''}</div>
+      <div class="right"><div class="cat">${esc(b.categorie)}</div><h3>${esc(b.titre)}</h3><p class="st">${esc(b.sousTitre||'')}</p>
+        <p class="acc">${esc(b.accroche||'')}</p><p>${esc(b.description)}</p>
+        <p class="fmt">${esc(b.format)}</p>
+        ${priceHTML(b)}
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+          <button class="btn primary" data-add="${b.id}" ${b.disponible?'':'disabled'}>Ajouter au panier</button>
+          ${b.prixAmazon || !b.disponible ? `<a class="btn ghost" href="${B.amazon}" target="_blank" rel="noopener">${b.disponible ? 'Voir sur Amazon' : 'Édition actuelle sur Amazon'}</a>` : ''}
+        </div>
+        ${b.disponible ? `<p class="note" style="margin-top:14px">${esc(B.mainPropre)}</p>` : ''}
+        <div>
+        </div></div></div>`;
+    dlg.showModal();
+  }
+  dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('.x')) dlg.close(); });
+  dlg.addEventListener('close', () => dlg.querySelectorAll('video').forEach(v => v.pause()));
+
+  document.addEventListener('click', e => {
+    const o = e.target.closest('[data-open]'); if (o) { openDetail(o.dataset.open); return; }
+    const a = e.target.closest('[data-add]'); if (a && !a.disabled) { add(a.dataset.add); if (dlg.open) dlg.close(); }
+  });
+
+  // Panier (gardé dans le navigateur quand c'est possible)
+  let cart = {};
+  try { cart = JSON.parse(localStorage.getItem('fmt-panier') || '{}') || {}; } catch (e) { cart = {}; }
+  Object.keys(cart).forEach(k => { if (!byId(k)) delete cart[k]; });
+  const save = () => { try { localStorage.setItem('fmt-panier', JSON.stringify(cart)); } catch (e) {} };
+
+  function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2000); }
+  function add(id){ cart[id] = (cart[id] || 0) + 1; save(); renderCart(); toast('Ajouté au panier : ' + byId(id).titre); }
+  function setQty(id, q){ if (q <= 0) delete cart[id]; else cart[id] = q; save(); renderCart(); }
+
+  function openCart(){ $('#drawer').classList.add('on'); $('#veil').classList.add('on'); }
+  function closeCart(){ $('#drawer').classList.remove('on'); $('#veil').classList.remove('on'); }
+  $('#openCart').onclick = openCart; $('#closeCart').onclick = closeCart; $('#veil').onclick = closeCart;
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCart(); });
+
+  let client = {}, mode = 'envoi';
+  try { mode = localStorage.getItem('fmt-mode') || 'envoi'; } catch (e) {}
+  function totals(ids){
+    const livres = ids.reduce((s,id) => s + byId(id).prixAuteur * cart[id], 0);
+    // envoi : une seule enveloppe ; on ajoute l'écart « prix livré − prix auteur » le plus élevé du panier
+    const port = mode === 'envoi' ? Math.max(...ids.map(id => byId(id).prixLivre - byId(id).prixAuteur)) : 0;
+    return { livres, port, total: livres + port };
+  }
+  function renderCart(){
+    const ids = Object.keys(cart).filter(id => byId(id).disponible && byId(id).prixLivre != null);
+    Object.keys(cart).forEach(id => { if (!ids.includes(id)) delete cart[id]; });
+    const n = ids.reduce((s,k) => s + cart[k], 0);
+    $('#count').textContent = n;
+    if (!ids.length) {
+      $('#cartBody').innerHTML = '<p class="empty">Votre panier est vide.</p>';
+      $('#cartFoot').innerHTML = `<p class="note">${esc(B.livraison)}</p>`;
+      return;
+    }
+    $('#cartBody').innerHTML = ids.map(id => { const b = byId(id); const q = cart[id];
+      return `<div class="line"><div class="mini">${coverHTML(b)}</div>
+        <div><b>${esc(b.titre)}</b><small>${esc(b.sousTitre||'')}</small>
+          <div class="qty"><button data-q="${id}" data-d="-1" aria-label="Moins">−</button><span>${q}</span><button data-q="${id}" data-d="1" aria-label="Plus">+</button></div></div>
+        <div class="lp">${eur(b.prixAuteur * q)}<button class="rm" data-rm="${id}">Retirer</button></div></div>`; }).join('');
+    const t = totals(ids);
+    $('#cartFoot').innerHTML = `
+      <div class="modes" id="modes">
+        <label><input type="radio" name="mode" value="envoi" ${mode==='envoi'?'checked':''}><span><b>Envoi par la poste</b>Lettre suivie, partout en France métropolitaine. Une seule enveloppe pour toute la commande.</span></label>
+        <label><input type="radio" name="mode" value="main" ${mode==='main'?'checked':''}><span><b>Remise en main propre — gratuite</b>Selon possibilité : lieu et heure convenus avec l'auteur.</span></label>
+      </div>
+      <div class="sum"><div><span>Livres (prix auteur)</span><span>${eur(t.livres)}</span></div>
+        <div><span>${mode==='envoi' ? 'Envoi' : 'Remise en main propre'}</span><span>${mode==='envoi' ? eur(t.port) : 'offerte'}</span></div></div>
+      <div class="tot"><span>Total</span><span>${eur(t.total)}</span></div>
+      <form class="order" id="order" style="margin-top:12px">
+        <div class="two"><input id="o-nom" name="nom" placeholder="Nom et prénom" required autocomplete="name"><input id="o-tel" name="tel" placeholder="Téléphone" autocomplete="tel"></div>
+        <input id="o-email" name="email" type="email" placeholder="Adresse e-mail" required autocomplete="email">
+        ${mode==='envoi' ? `<textarea id="o-adresse" name="adresse" placeholder="Adresse de livraison complète" required autocomplete="street-address"></textarea>`
+          : `<input id="o-lieu" name="lieu" placeholder="Ville ou lieu souhaité pour la remise">`}
+        <textarea id="o-message" name="message" placeholder="Message (dédicace, précisions…)"></textarea>
+        <button class="btn primary" type="submit">Envoyer ma commande</button>
+      </form>
+      <p class="note">Votre messagerie s'ouvre avec la commande prête à envoyer à ${esc(B.contact)}. L'auteur vous répond avec un lien de paiement sécurisé par carte.</p>`;
+    $('#modes').addEventListener('change', e => { mode = e.target.value; try { localStorage.setItem('fmt-mode', mode); } catch (x) {} renderCart(); });
+    const f = $('#order');
+    Object.entries(client).forEach(([k,v]) => { if (f.elements[k]) f.elements[k].value = v; });
+    f.addEventListener('input', e => { client[e.target.name] = e.target.value; });
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(f));
+      const lignes = ids.map(id => { const b = byId(id); return `- ${cart[id]} × ${b.titre}${b.sousTitre ? ' (' + b.sousTitre + ')' : ''} : ${eur(b.prixAuteur * cart[id])}`; }).join('\n');
+      const livr = mode === 'envoi' ? `Envoi par la poste : ${eur(t.port)}\nAdresse :\n${d.adresse}` : `Remise en main propre (gratuite)${d.lieu ? '\nLieu souhaité : ' + d.lieu : ''}`;
+      const corps = `Bonjour,\n\nJe souhaite commander :\n${lignes}\n\nLivres : ${eur(t.livres)}\n${livr}\nTOTAL : ${eur(t.total)}\n\nNom : ${d.nom}\nE-mail : ${d.email}${d.tel ? '\nTéléphone : ' + d.tel : ''}\n${d.message ? '\nMessage : ' + d.message + '\n' : ''}\nMerci de m'envoyer le lien de paiement.\n`;
+      location.href = `mailto:${B.contact}?subject=${encodeURIComponent('Commande de livres — ' + d.nom)}&body=${encodeURIComponent(corps)}`;
+    });
+  }
+  $('#cartBody').addEventListener('click', e => {
+    const q = e.target.closest('[data-q]'); if (q) setQty(q.dataset.q, cart[q.dataset.q] + Number(q.dataset.d));
+    const r = e.target.closest('[data-rm]'); if (r) setQty(r.dataset.rm, 0);
+  });
+  renderCart();
+})();
+</script>
+</body>
+</html>
