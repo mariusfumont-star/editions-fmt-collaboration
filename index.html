@@ -168,6 +168,9 @@ form.order textarea{min-height:58px;resize:vertical}
 form.order .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .df .btn{width:100%;justify-content:center;margin-top:6px}
 .toast:not(.on){visibility:hidden}
+details.alt{margin-top:12px;font:500 13px Poppins,sans-serif;color:var(--navy)}
+details.alt summary{cursor:pointer;text-decoration:underline}
+.merci{background:var(--ok);color:#fff;text-align:center;padding:14px 20px;font:500 15px Poppins,sans-serif}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;font:500 14px Poppins,sans-serif;z-index:60;transition:.25s;box-shadow:var(--shadow)}
 .toast.on{transform:translateX(-50%)}
 </style>
@@ -392,6 +395,9 @@ form.order .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
       <div class="sum"><div><span>Livres (prix auteur)</span><span>${eur(t.livres)}</span></div>
         <div><span>${mode==='envoi' ? 'Envoi' : 'Remise en main propre'}</span><span>${mode==='envoi' ? eur(t.port) : 'offerte'}</span></div></div>
       <div class="tot"><span>Total</span><span>${eur(t.total)}</span></div>
+      ${B.paiement ? `<button class="btn primary" id="pay" type="button" style="margin-top:12px">Payer par carte — ${eur(t.total)}</button>
+      <p class="note">Paiement sécurisé par Stripe. ${mode==='envoi' ? 'Votre adresse de livraison' : 'Vos coordonnées'} et une éventuelle dédicace vous seront demandées sur la page de paiement.</p>
+      <details class="alt"><summary>Je préfère commander par mail</summary>` : ''}
       <form class="order" id="order" style="margin-top:12px">
         <div class="two"><input id="o-nom" name="nom" placeholder="Nom et prénom" required autocomplete="name"><input id="o-tel" name="tel" placeholder="Téléphone" autocomplete="tel"></div>
         <input id="o-email" name="email" type="email" placeholder="Adresse e-mail" required autocomplete="email">
@@ -400,7 +406,22 @@ form.order .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
         <textarea id="o-message" name="message" placeholder="Message (dédicace, précisions…)"></textarea>
         <button class="btn primary" type="submit">Envoyer ma commande</button>
       </form>
-      <p class="note">Votre messagerie s'ouvre avec la commande prête à envoyer à ${esc(B.contact)}. L'auteur vous répond avec un lien de paiement sécurisé par carte.</p>`;
+      <p class="note">Votre messagerie s'ouvre avec la commande prête à envoyer à ${esc(B.contact)}. L'auteur vous répond avec un lien de paiement sécurisé par carte.</p>${B.paiement ? '</details>' : ''}`;
+    const pay = $('#pay');
+    if (pay) pay.addEventListener('click', async () => {
+      pay.disabled = true; pay.textContent = 'Ouverture du paiement…';
+      try {
+        const r = await fetch(B.paiement, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mode, panier: Object.fromEntries(ids.map(id => [id, cart[id]])) }) });
+        const j = await r.json();
+        if (!r.ok || !j.url) throw new Error(j.erreur || 'Erreur');
+        location.href = j.url;
+      } catch (e) {
+        pay.disabled = false; pay.textContent = 'Payer par carte — ' + eur(t.total);
+        toast('Le paiement par carte est indisponible : commandez par mail.');
+        const d = document.querySelector('details.alt'); if (d) d.open = true;
+      }
+    });
     $('#modes').addEventListener('change', e => { mode = e.target.value; try { localStorage.setItem('fmt-mode', mode); } catch (x) {} renderCart(); });
     const f = $('#order');
     Object.entries(client).forEach(([k,v]) => { if (f.elements[k]) f.elements[k].value = v; });
@@ -419,6 +440,17 @@ form.order .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
     const r = e.target.closest('[data-rm]'); if (r) setQty(r.dataset.rm, 0);
   });
   renderCart();
+
+  // Retour de la page de paiement
+  const retour = new URLSearchParams(location.search).get('commande');
+  if (retour === 'merci') {
+    cart = {}; save(); renderCart();
+    const m = document.createElement('div'); m.className = 'merci';
+    m.textContent = 'Merci pour votre commande ! Vous allez recevoir un reçu par e-mail. L\'auteur vous contactera pour la livraison ou la remise de vos livres.';
+    document.querySelector('header').after(m);
+  } else if (retour === 'annulee') {
+    toast('Paiement annulé : votre panier est conservé.');
+  }
 })();
 </script>
 </body>

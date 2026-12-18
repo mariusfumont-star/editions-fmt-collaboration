@@ -12,6 +12,8 @@
    ===================================================================== */
 window.BOUTIQUE = {
   contact: "fmt.collaboration@gmail.com",
+  // Adresse du service de paiement par carte (Stripe). Vide = commandes par mail uniquement.
+  paiement: "",
   amazon: "https://www.amazon.fr/stores/Gr%C3%A9gory-FUMONT/author/B0HQDBXP1X/allbooks",
   livraison: "Envoi en lettre suivie partout en France métropolitaine. Pour plusieurs livres, une seule enveloppe : seul le premier livre est au prix livré, les suivants au prix auteur.",
   mainPropre: "Remise en main propre gratuite, au prix auteur, selon possibilité : le lieu et l'heure sont convenus avec l'auteur.",
