@@ -45,7 +45,7 @@ input:focus,select:focus,textarea:focus,.btn:focus-visible{outline:2px solid var
 .oh small{color:var(--muted)}
 .badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600}
 .b-payee{background:#FCE9D2;color:#8A4F10}.b-preparation{background:#E3EAF7;color:#24427A}
-.b-expediee,.b-prete{background:#E6F0FB;color:#1F5A96}.b-livree,.b-remise{background:#DFF1E7;color:var(--ok)}.b-annulee{background:#F5E1DE;color:var(--red)}
+.b-expediee,.b-prete{background:#E6F0FB;color:#1F5A96}.b-livree,.b-remise{background:#DFF1E7;color:var(--ok)}.b-annulee,.b-remboursee{background:#F5E1DE;color:var(--red)}
 .mode{font-size:12px;color:var(--muted);margin-left:6px}
 .steps{display:flex;gap:4px;padding:0 18px;margin-top:12px}
 .steps i{flex:1;height:5px;border-radius:3px;background:var(--line)}
@@ -109,6 +109,7 @@ input:focus,select:focus,textarea:focus,.btn:focus-visible{outline:2px solid var
   const FILTRES = { atraiter: ['À traiter', c => ['payee', 'preparation'].includes(c.statut)],
     encours: ['En route / prêtes', c => ['expediee', 'prete'].includes(c.statut)],
     finies: ['Terminées', c => ['livree', 'remise'].includes(c.statut)],
+    annulees: ['Annulées / remboursées', c => ['annulee', 'remboursee'].includes(c.statut)],
     toutes: ['Toutes', () => true] };
 
   async function api(method, body) {
@@ -143,8 +144,9 @@ input:focus,select:focus,textarea:focus,.btn:focus-visible{outline:2px solid var
   function render() {
     const C = data.commandes;
     const mois = new Date().toISOString().slice(0, 7);
-    const ca = C.filter(c => c.statut !== 'annulee' && c.date.slice(0, 7) === mois).reduce((s, c) => s + c.total, 0);
-    const nb = C.filter(c => c.statut !== 'annulee').reduce((s, c) => s + c.livres.reduce((a, l) => a + l.quantite, 0), 0);
+    const valide = c => !['annulee', 'remboursee'].includes(c.statut);
+    const ca = C.filter(c => valide(c) && c.date.slice(0, 7) === mois).reduce((s, c) => s + c.total, 0);
+    const nb = C.filter(valide).reduce((s, c) => s + c.livres.reduce((a, l) => a + l.quantite, 0), 0);
     $('#stats').innerHTML = [
       [C.filter(FILTRES.atraiter[1]).length, 'commande(s) à traiter'],
       [C.filter(FILTRES.encours[1]).length, 'en route ou prête(s)'],
@@ -164,7 +166,7 @@ input:focus,select:focus,textarea:focus,.btn:focus-visible{outline:2px solid var
     if (!list.length) { $('#list').innerHTML = '<div class="empty">Aucune commande ici.</div>'; return; }
     $('#list').innerHTML = list.map(c => {
       const st = data.statuts[c.mode] || [];
-      const etapes = st.filter(s => s !== 'annulee'), idx = etapes.indexOf(c.statut);
+      const etapes = st.filter(s => !['annulee', 'remboursee'].includes(s)), idx = etapes.indexOf(c.statut);
       const adr = adresse(c.client.adresse);
       return `<article class="order" data-id="${esc(c.id)}">
         <div class="oh"><div><h2>${esc(c.client.nom || 'Client')} — ${eur(c.total)}</h2>
