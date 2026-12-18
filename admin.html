@@ -26,6 +26,10 @@ input:focus,select:focus,textarea:focus,.btn:focus-visible{outline:2px solid var
 #login h1{font:700 24px Lora,serif;color:var(--navy);margin:0 0 6px}
 #login p{color:var(--muted);margin:0 0 18px;font-size:14px}
 #login .btn{width:100%;margin-top:12px}
+.pw{position:relative}
+.pw input{padding-right:48px}
+.pw button{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center;border-radius:8px}
+.pw button:hover{color:var(--navy)}
 .err{color:var(--red);font-size:13px;margin-top:10px;min-height:18px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
 .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
@@ -74,7 +78,10 @@ input:focus,select:focus,textarea:focus,.btn:focus-visible{outline:2px solid var
   <form id="login" hidden>
     <h1>Espace administrateur</h1>
     <p>Éditions FMT Collaboration — accès réservé.</p>
-    <input id="mdp" type="password" placeholder="Mot de passe" autocomplete="current-password" required>
+    <div class="pw"><input id="mdp" type="password" placeholder="Mot de passe" autocomplete="current-password" required>
+      <button type="button" id="oeil" aria-label="Afficher le mot de passe" title="Afficher le mot de passe">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/><line class="barre" x1="3" y1="3" x2="21" y2="21" style="display:none"/></svg>
+      </button></div>
     <button class="btn" type="submit">Entrer</button>
     <div class="err" id="err"></div>
   </form>
@@ -122,6 +129,13 @@ input:focus,select:focus,textarea:focus,.btn:focus-visible{outline:2px solid var
     } finally { $('#refresh').disabled = false; $('#refresh').textContent = 'Actualiser'; }
   }
   $('#login').addEventListener('submit', e => { e.preventDefault(); mdp = $('#mdp').value; try { sessionStorage.setItem('fmt-admin', mdp); } catch (x) {} charger(); });
+  $('#oeil').addEventListener('click', () => {
+    const i = $('#mdp'), vis = i.type === 'password';
+    i.type = vis ? 'text' : 'password';
+    $('#oeil .barre').style.display = vis ? '' : 'none';
+    const t = vis ? 'Masquer le mot de passe' : 'Afficher le mot de passe';
+    $('#oeil').setAttribute('aria-label', t); $('#oeil').title = t; i.focus();
+  });
   $('#logout').addEventListener('click', e => { e.preventDefault(); mdp = ''; try { sessionStorage.removeItem('fmt-admin'); } catch (x) {} showLogin(); });
   $('#refresh').addEventListener('click', charger);
   $('#q').addEventListener('input', e => { q = e.target.value.toLowerCase(); renderList(); });
