@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Commandes — Éditions FMT Collaboration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1E2A4A;--gold:#C07A2C;--paper:#FBF7F0;--line:#E7DFD2;--ink:#2B2B2B;--muted:#6B6B6B;--ok:#2F6B4F;--red:#A33A2E}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Poppins,system-ui,sans-serif}
+header{background:var(--navy);color:#fff}
+.bar{max-width:1100px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar b{font:700 19px Lora,serif}
+.bar a{color:#E8D3B4;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+.btn{border:0;border-radius:999px;padding:10px 18px;font:500 14px Poppins,sans-serif;cursor:pointer;background:var(--gold);color:#fff;min-height:40px}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn[disabled]{opacity:.5;cursor:default}
+input,select,textarea{font:400 16px Poppins,sans-serif;border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+#login{max-width:380px;margin:60px auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px}
+#login h1{font:700 24px Lora,serif;color:var(--navy);margin:0 0 6px}
+#login p{color:var(--muted);margin:0 0 18px;font-size:14px}
+#login .btn{width:100%;margin-top:12px}
+.err{color:var(--red);font-size:13px;margin-top:10px;min-height:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat b{display:block;font:700 26px Lora,serif;color:var(--navy)}
+.stat span{font-size:13px;color:var(--muted)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.chip{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:8px 14px;font:500 13px Poppins,sans-serif;cursor:pointer;min-height:40px}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.tools input{max-width:260px;flex:1}
+.order{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
+.oh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line);align-items:center}
+.oh h2{margin:0;font:700 17px Lora,serif;color:var(--navy)}
+.oh small{color:var(--muted)}
+.badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600}
+.b-payee{background:#FCE9D2;color:#8A4F10}.b-preparation{background:#E3EAF7;color:#24427A}
+.b-expediee,.b-prete{background:#E6F0FB;color:#1F5A96}.b-livree,.b-remise{background:#DFF1E7;color:var(--ok)}.b-annulee{background:#F5E1DE;color:var(--red)}
+.mode{font-size:12px;color:var(--muted);margin-left:6px}
+.steps{display:flex;gap:4px;padding:0 18px;margin-top:12px}
+.steps i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.steps i.on{background:var(--gold)}
+.ob{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;padding:16px 18px 18px}
+@media(max-width:760px){.ob{grid-template-columns:1fr}}
+.ob h3{font:600 12px Poppins,sans-serif;color:var(--gold);margin:0 0 6px;letter-spacing:.02em}
+.ob p{margin:0 0 12px;font-size:14px}
+.books{list-style:none;padding:0;margin:0 0 12px;font-size:14px}
+.books li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dashed var(--line)}
+.tot{font-weight:600;color:var(--navy)}
+.ded{background:#FFF8EE;border-left:3px solid var(--gold);padding:8px 10px;border-radius:4px;font-style:italic}
+.copy{border:1px solid var(--line);background:#fff;border-radius:6px;font:12px Poppins,sans-serif;padding:4px 8px;cursor:pointer;color:var(--navy);margin-left:6px}
+.form label{display:block;font-size:13px;font-weight:500;color:var(--navy);margin:0 0 4px}
+.form .row{margin-bottom:10px}
+.suivi{display:flex;gap:8px;align-items:center}
+.suivi a{white-space:nowrap;font-size:13px;color:var(--gold);font-weight:600}
+.check{display:flex;gap:8px;align-items:center;font-size:13px;margin:4px 0 12px}
+.check input{width:18px;height:18px;accent-color:var(--gold)}
+.save{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.msg{font-size:13px;color:var(--ok)}
+.empty{text-align:center;color:var(--muted);padding:40px;background:#fff;border:1px dashed var(--line);border-radius:14px}
+.hist{font-size:12px;color:var(--muted);margin-top:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="bar"><b>Commandes de livres</b><span><a href="./">Voir le site</a> · <a href="#" id="logout">Se déconnecter</a></span></div></header>
+<main>
+  <form id="login" hidden>
+    <h1>Espace administrateur</h1>
+    <p>Éditions FMT Collaboration — accès réservé.</p>
+    <input id="mdp" type="password" placeholder="Mot de passe" autocomplete="current-password" required>
+    <button class="btn" type="submit">Entrer</button>
+    <div class="err" id="err"></div>
+  </form>
+  <section id="app" hidden>
+    <div class="stats" id="stats"></div>
+    <div class="tools">
+      <div id="filters"></div>
+      <input id="q" type="search" placeholder="Rechercher un nom, un numéro, un livre…">
+      <button class="btn ghost" id="refresh" type="button">Actualiser</button>
+    </div>
+    <div id="notice" class="msg" hidden style="margin-bottom:12px;font-weight:500"></div>
+    <div id="list"></div>
+  </section>
+</main>
+<script>
+{
+  const API = 'https://boite-paiement.vercel.app/api/livres-admin';
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const eur = c => (c / 100).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
+  const dt = s => new Date(s).toLocaleString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const suiviUrl = c => 'https://www.laposte.fr/outils/suivre-vos-envois?code=' + encodeURIComponent(c);
+  let mdp = ''; try { mdp = sessionStorage.getItem('fmt-admin') || ''; } catch (e) {}
+  let data = { commandes: [], libelles: {}, statuts: {} }, filtre = 'atraiter', q = '';
+  const FILTRES = { atraiter: ['À traiter', c => ['payee', 'preparation'].includes(c.statut)],
+    encours: ['En route / prêtes', c => ['expediee', 'prete'].includes(c.statut)],
+    finies: ['Terminées', c => ['livree', 'remise'].includes(c.statut)],
+    toutes: ['Toutes', () => true] };
+
+  async function api(method, body) {
+    const r = await fetch(API, { method, headers: { 'Content-Type': 'application/json', 'X-Admin': mdp }, body: body ? JSON.stringify(body) : undefined });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { const e = new Error(j.erreur || 'Erreur ' + r.status); e.code = r.status; throw e; }
+    return j;
+  }
+  function showLogin(msg) { $('#app').hidden = true; $('#login').hidden = false; $('#err').textContent = msg || ''; $('#mdp').focus(); }
+  async function charger() {
+    $('#refresh').disabled = true; $('#refresh').textContent = 'Chargement…';
+    try {
+      data = await api('GET');
+      $('#login').hidden = true; $('#app').hidden = false; render();
+    } catch (e) {
+      if (e.code === 401) { try { sessionStorage.removeItem('fmt-admin'); } catch (x) {} showLogin('Mot de passe incorrect.'); }
+      else showLogin(e.message === 'Failed to fetch' ? 'Service injoignable. Réessayez dans un instant.' : e.message);
+    } finally { $('#refresh').disabled = false; $('#refresh').textContent = 'Actualiser'; }
+  }
+  $('#login').addEventListener('submit', e => { e.preventDefault(); mdp = $('#mdp').value; try { sessionStorage.setItem('fmt-admin', mdp); } catch (x) {} charger(); });
+  $('#logout').addEventListener('click', e => { e.preventDefault(); mdp = ''; try { sessionStorage.removeItem('fmt-admin'); } catch (x) {} showLogin(); });
+  $('#refresh').addEventListener('click', charger);
+  $('#q').addEventListener('input', e => { q = e.target.value.toLowerCase(); renderList(); });
+
+  function render() {
+    const C = data.commandes;
+    const mois = new Date().toISOString().slice(0, 7);
+    const ca = C.filter(c => c.statut !== 'annulee' && c.date.slice(0, 7) === mois).reduce((s, c) => s + c.total, 0);
+    const nb = C.filter(c => c.statut !== 'annulee').reduce((s, c) => s + c.livres.reduce((a, l) => a + l.quantite, 0), 0);
+    $('#stats').innerHTML = [
+      [C.filter(FILTRES.atraiter[1]).length, 'commande(s) à traiter'],
+      [C.filter(FILTRES.encours[1]).length, 'en route ou prête(s)'],
+      [eur(ca), 'encaissés ce mois-ci'],
+      [nb, 'livres vendus au total']].map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+    $('#filters').innerHTML = Object.entries(FILTRES).map(([k, [l, f]]) =>
+      `<button class="chip${k === filtre ? ' on' : ''}" data-f="${k}" type="button">${esc(l)} (${C.filter(f).length})</button>`).join(' ');
+    renderList();
+  }
+  $('#filters').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; filtre = b.dataset.f; render(); });
+
+  function adresse(a) { return a ? [a.line1, a.line2, [a.postal_code, a.city].filter(Boolean).join(' '), a.country && a.country !== 'FR' ? a.country : ''].filter(Boolean).join('\n') : ''; }
+
+  function renderList() {
+    const f = FILTRES[filtre][1];
+    const list = data.commandes.filter(f).filter(c => !q || JSON.stringify([c.numero, c.client, c.livres, c.dedicace, c.suivi]).toLowerCase().includes(q));
+    if (!list.length) { $('#list').innerHTML = '<div class="empty">Aucune commande ici.</div>'; return; }
+    $('#list').innerHTML = list.map(c => {
+      const st = data.statuts[c.mode] || [];
+      const etapes = st.filter(s => s !== 'annulee'), idx = etapes.indexOf(c.statut);
+      const adr = adresse(c.client.adresse);
+      return `<article class="order" data-id="${esc(c.id)}">
+        <div class="oh"><div><h2>${esc(c.client.nom || 'Client')} — ${eur(c.total)}</h2>
+          <small>${esc(c.numero)} · ${dt(c.date)}</small></div>
+          <div><span class="badge b-${esc(c.statut)}">${esc(data.libelles[c.statut] || c.statut)}</span><span class="mode">${c.mode === 'envoi' ? 'Envoi postal' : 'Main propre'}</span></div></div>
+        <div class="steps">${etapes.map((s, i) => `<i class="${i <= idx ? 'on' : ''}" title="${esc(data.libelles[s])}"></i>`).join('')}</div>
+        <div class="ob">
+          <div>
+            <h3>Livres</h3>
+            <ul class="books">${c.livres.map(l => `<li><span>${l.quantite} × ${esc(l.titre)}</span><span>${eur(l.montant)}</span></li>`).join('')}
+              <li><span>${c.mode === 'envoi' ? 'Envoi' : 'Remise en main propre'}</span><span>${c.port ? eur(c.port) : 'offerte'}</span></li>
+              <li class="tot"><span>Total payé</span><span>${eur(c.total)}</span></li></ul>
+            ${c.dedicace ? `<h3>Dédicace demandée</h3><p class="ded">« ${esc(c.dedicace)} »</p>` : ''}
+            <h3>${c.mode === 'envoi' ? 'Adresse d\'envoi' : 'Remise en main propre'}</h3>
+            ${c.mode === 'envoi' ? `<p>${esc(c.client.nom)}<br>${esc(adr).replace(/\n/g, '<br>')}<button class="copy" type="button" data-copy="${esc(c.client.nom + '\n' + adr)}">Copier</button></p>`
+              : `<p>${c.lieu ? 'Lieu souhaité : ' + esc(c.lieu) : 'Lieu à convenir'}</p>`}
+            <h3>Contact</h3>
+            <p><a href="mailto:${esc(c.client.email)}">${esc(c.client.email)}</a>${c.client.telephone ? `<br><a href="tel:${esc(c.client.telephone)}">${esc(c.client.telephone)}</a>` : ''}</p>
+          </div>
+          <div class="form">
+            <div class="row"><label for="s-${esc(c.id)}">État de la commande</label>
+              <select id="s-${esc(c.id)}" name="statut">${st.map(s => `<option value="${s}"${s === c.statut ? ' selected' : ''}>${esc(data.libelles[s])}</option>`).join('')}</select></div>
+            ${c.mode === 'envoi' ? `<div class="row"><label for="t-${esc(c.id)}">Numéro de suivi La Poste</label>
+              <div class="suivi"><input id="t-${esc(c.id)}" name="suivi" value="${esc(c.suivi)}" placeholder="Ex. 1K12345678901" autocomplete="off">
+              ${c.suivi ? `<a href="${suiviUrl(c.suivi)}" target="_blank" rel="noopener">Suivre ↗</a>` : ''}</div></div>` : ''}
+            <div class="row"><label for="n-${esc(c.id)}">Note${c.mode === 'main' ? ' (lieu, heure : envoyée au client si vous le prévenez)' : ' (pour vous)'}</label>
+              <textarea id="n-${esc(c.id)}" name="note" rows="2">${esc(c.note)}</textarea></div>
+            <label class="check"><input type="checkbox" name="prevenir"> Prévenir le client par mail</label>
+            <div class="save"><button class="btn" type="button" data-save>Enregistrer</button><span class="msg"></span></div>
+            <div class="hist">${(c.historique || []).map(h => `${esc(data.libelles[h.statut] || h.statut)} : ${dt(h.date)}`).join(' · ')}</div>
+          </div>
+        </div></article>`;
+    }).join('');
+  }
+
+  $('#list').addEventListener('change', e => {
+    if (e.target.name !== 'statut') return;
+    const box = e.target.closest('.order').querySelector('[name=prevenir]');
+    box.checked = ['expediee', 'prete'].includes(e.target.value);
+  });
+  $('#list').addEventListener('click', async e => {
+    const cp = e.target.closest('[data-copy]');
+    if (cp) { try { await navigator.clipboard.writeText(cp.dataset.copy); cp.textContent = 'Copié'; } catch (x) { cp.textContent = 'Copie impossible'; } return; }
+    const b = e.target.closest('[data-save]'); if (!b) return;
+    const card = b.closest('.order'), id = card.dataset.id, msg = card.querySelector('.msg');
+    const val = n => { const el = card.querySelector(`[name=${n}]`); return el ? (el.type === 'checkbox' ? el.checked : el.value) : undefined; };
+    const body = { id, statut: val('statut'), note: val('note'), prevenir: val('prevenir') };
+    if (val('suivi') !== undefined) body.suivi = val('suivi');
+    if (body.statut === 'expediee' && body.prevenir && !body.suivi) { msg.style.color = 'var(--red)'; msg.textContent = 'Ajoutez le numéro de suivi avant de prévenir le client.'; return; }
+    b.disabled = true; msg.style.color = ''; msg.textContent = 'Enregistrement…';
+    try {
+      const r = await api('POST', body);
+      const i = data.commandes.findIndex(c => c.id === id); data.commandes[i] = r.commande;
+      render();
+      const m = document.querySelector(`.order[data-id="${CSS.escape(id)}"] .msg`);
+      const t = 'Commande ' + r.commande.numero + ' enregistrée' + (body.prevenir ? (r.mailEnvoye ? ' — client prévenu par mail.' : ' — mail non envoyé (mail pas encore configuré).') : '.');
+      if (m) m.textContent = t; else { const n = $('#notice'); n.textContent = t; n.hidden = false; setTimeout(() => n.hidden = true, 5000); }
+    } catch (x) { msg.style.color = 'var(--red)'; msg.textContent = x.message; b.disabled = false; }
+  });
+
+  if (mdp) charger(); else showLogin();
+}
+</script>
+</body>
+</html>
