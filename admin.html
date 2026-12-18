@@ -171,17 +171,19 @@ input:focus,select:focus,textarea:focus,.btn:focus-visible{outline:2px solid var
       return `<article class="order" data-id="${esc(c.id)}">
         <div class="oh"><div><h2>${esc(c.client.nom || 'Client')} — ${eur(c.total)}</h2>
           <small>${esc(c.numero)} · ${dt(c.date)}</small></div>
-          <div><span class="badge b-${esc(c.statut)}">${esc(data.libelles[c.statut] || c.statut)}</span><span class="mode">${c.mode === 'envoi' ? 'Envoi postal' : 'Main propre'}</span></div></div>
+          <div><span class="badge b-${esc(c.statut)}">${esc(data.libelles[c.statut] || c.statut)}</span><span class="mode">${{ envoi: 'Envoi postal', main: 'Main propre', numerique: 'Ebook' }[c.mode] || c.mode}${c.mode !== 'numerique' && (c.ebooks || []).length ? ' + ebook' : ''}</span></div></div>
         <div class="steps">${etapes.map((s, i) => `<i class="${i <= idx ? 'on' : ''}" title="${esc(data.libelles[s])}"></i>`).join('')}</div>
         <div class="ob">
           <div>
             <h3>Livres</h3>
             <ul class="books">${c.livres.map(l => `<li><span>${l.quantite} × ${esc(l.titre)}</span><span>${eur(l.montant)}</span></li>`).join('')}
-              <li><span>${c.mode === 'envoi' ? 'Envoi' : 'Remise en main propre'}</span><span>${c.port ? eur(c.port) : 'offerte'}</span></li>
+              <li><span>${{ envoi: 'Envoi', main: 'Remise en main propre', numerique: 'Livraison par mail' }[c.mode]}</span><span>${c.port ? eur(c.port) : c.mode === 'numerique' ? 'incluse' : 'offerte'}</span></li>
               <li class="tot"><span>Total payé</span><span>${eur(c.total)}</span></li></ul>
             ${c.dedicace ? `<h3>Dédicace demandée</h3><p class="ded">« ${esc(c.dedicace)} »</p>` : ''}
-            <h3>${c.mode === 'envoi' ? 'Adresse d\'envoi' : 'Remise en main propre'}</h3>
-            ${c.mode === 'envoi' ? `<p>${esc(c.client.nom)}<br>${esc(adr).replace(/\n/g, '<br>')}<button class="copy" type="button" data-copy="${esc(c.client.nom + '\n' + adr)}">Copier</button></p>`
+            ${(c.ebooks || []).length ? `<h3>Ebook</h3><p>Liens de téléchargement envoyés automatiquement au client.<br>Téléchargements : <b>${Number(c.telechargements || 0)}</b>${c.dernierTelechargement ? ' (dernier : ' + dt(c.dernierTelechargement) + ')' : ''}
+              <br><button class="copy" type="button" data-renvoi="${esc(c.id)}">Renvoyer les liens au client</button></p>` : ''}
+            ${c.mode === 'numerique' ? '' : `<h3>${c.mode === 'envoi' ? 'Adresse d\'envoi' : 'Remise en main propre'}</h3>`}
+            ${c.mode === 'numerique' ? '' : c.mode === 'envoi' ? `<p>${esc(c.client.nom)}<br>${esc(adr).replace(/\n/g, '<br>')}<button class="copy" type="button" data-copy="${esc(c.client.nom + '\n' + adr)}">Copier</button></p>`
               : `<p>${c.lieu ? 'Lieu souhaité : ' + esc(c.lieu) : 'Lieu à convenir'}</p>`}
             <h3>Contact</h3>
             <p><a href="mailto:${esc(c.client.email)}">${esc(c.client.email)}</a>${c.client.telephone ? `<br><a href="tel:${esc(c.client.telephone)}">${esc(c.client.telephone)}</a>` : ''}</p>
@@ -208,6 +210,14 @@ input:focus,select:focus,textarea:focus,.btn:focus-visible{outline:2px solid var
     box.checked = ['expediee', 'prete'].includes(e.target.value);
   });
   $('#list').addEventListener('click', async e => {
+    const rv = e.target.closest('[data-renvoi]');
+    if (rv) {
+      if (!confirm('Renvoyer au client le mail avec ses liens de téléchargement ?')) return;
+      rv.disabled = true; rv.textContent = 'Envoi…';
+      try { const r = await api('POST', { id: rv.dataset.renvoi, renvoyerEbook: true }); rv.textContent = r.mailEnvoye ? 'Liens renvoyés ✓' : 'Mail non envoyé'; }
+      catch (x) { rv.textContent = x.message; rv.disabled = false; }
+      return;
+    }
     const cp = e.target.closest('[data-copy]');
     if (cp) { try { await navigator.clipboard.writeText(cp.dataset.copy); cp.textContent = 'Copié'; } catch (x) { cp.textContent = 'Copie impossible'; } return; }
     const b = e.target.closest('[data-save]'); if (!b) return;

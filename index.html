@@ -153,6 +153,8 @@ dialog.detail::backdrop{background:rgba(20,26,44,.55)}
 .line .mini .gen *{display:none}
 .line b{display:block;font:600 14.5px/1.25 Lora,serif;color:var(--navy)}
 .line small{font:400 12px Poppins,sans-serif;color:var(--muted)}
+.badge-eb{position:absolute;top:10px;left:10px;background:var(--navy);color:#fff;font:600 11px Poppins,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;box-shadow:0 2px 8px #0003}
+.cover{position:relative}
 .qty{display:flex;align-items:center;gap:6px;margin-top:6px}
 .qty button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--navy)}
 .qty span{font:500 13px Poppins,sans-serif;min-width:16px;text-align:center}
@@ -279,10 +281,13 @@ details.alt summary{cursor:pointer;text-decoration:underline}
       <div><div class="gt">${esc(b.titre)}</div><div class="gr" style="background:${ac}"></div><div class="gs">${esc(b.sousTitre||'')}</div></div>
       <div class="ga" style="color:${ac}">Grégory FUMONT</div></div>`;
   }
+  const badgeHTML = b => b.badge ? `<span class="badge-eb">${esc(b.badge)}</span>` : '';
   const bandHTML = b => b.bandeau ? `<div class="band">${esc(b.bandeau)}${b.bandeauSous ? `<small>${esc(b.bandeauSous)}</small>` : ''}</div>` : '';
   function priceHTML(b){
     if (!b.disponible) return `<div class="price"><span class="tag">${esc(b.etat || 'Bientôt disponible')}</span></div>`;
     if (b.prixLivre == null) return `<div class="price"><span class="q">Prix sur demande</span></div>`;
+    if (b.numerique) return `<div class="price"><span class="p">${eur(b.prixLivre)}</span><span class="u">ebook</span></div>
+      <div class="mp">EPUB + PDF, reçu par mail dès le paiement</div>`;
     return `<div class="price"><span class="p">${eur(b.prixLivre)}</span><span class="u">livré chez vous</span></div>
       <div class="mp">ou ${eur(b.prixAuteur)} en main propre, selon possibilité</div>`;
   }
@@ -308,7 +313,7 @@ details.alt summary{cursor:pointer;text-decoration:underline}
     const list = L.filter(b => current === 'Tous' || b.categorie === current);
     $('#books').innerHTML = list.map(b => `
       <article class="book">
-        <div class="cover" data-open="${b.id}">${coverHTML(b)}${bandHTML(b)}</div>
+        <div class="cover" data-open="${b.id}">${coverHTML(b)}${bandHTML(b)}${badgeHTML(b)}</div>
         <div class="cat">${esc(b.categorie)}</div>
         <h3 data-open="${b.id}">${esc(b.titre)}</h3>
         <p class="st">${esc(b.sousTitre||'')}</p>
@@ -326,7 +331,7 @@ details.alt summary{cursor:pointer;text-decoration:underline}
   function openDetail(id){
     const b = byId(id); if (!b) return;
     dlg.innerHTML = `<button class="x" aria-label="Fermer">×</button><div class="dgrid">
-      <div class="left"><div class="cover">${coverHTML(b)}${bandHTML(b)}</div>
+      <div class="left"><div class="cover">${coverHTML(b)}${bandHTML(b)}${badgeHTML(b)}</div>
         ${b.video ? `<figure class="reel"><video src="${b.video}" poster="${b.videoImage||''}" controls playsinline preload="none"></video><figcaption>Découvrez le livre en vidéo</figcaption></figure>` : ''}</div>
       <div class="right"><div class="cat">${esc(b.categorie)}</div><h3>${esc(b.titre)}</h3><p class="st">${esc(b.sousTitre||'')}</p>
         <p class="acc">${esc(b.accroche||'')}</p><p>${esc(b.description)}</p>
@@ -336,7 +341,8 @@ details.alt summary{cursor:pointer;text-decoration:underline}
           <button class="btn primary" data-add="${b.id}" ${b.disponible?'':'disabled'}>Ajouter au panier</button>
           ${b.prixAmazon || !b.disponible ? `<a class="btn ghost" href="${B.amazon}" target="_blank" rel="noopener">${b.disponible ? 'Voir sur Amazon' : 'Édition actuelle sur Amazon'}</a>` : ''}
         </div>
-        ${b.disponible ? `<p class="note" style="margin-top:14px">${esc(B.mainPropre)}</p>` : ''}
+        ${b.disponible && !b.numerique ? `<p class="note" style="margin-top:14px">${esc(B.mainPropre)}</p>` : ''}
+        ${b.numerique ? `<p class="note" style="margin-top:14px">Paiement sécurisé par carte. Le livre broché reste disponible pour ceux qui préfèrent le papier.</p>` : ''}
         <div>
         </div></div></div>`;
     dlg.showModal();
@@ -352,12 +358,16 @@ details.alt summary{cursor:pointer;text-decoration:underline}
   // Panier (gardé dans le navigateur quand c'est possible)
   let cart = {};
   try { cart = JSON.parse(localStorage.getItem('fmt-panier') || '{}') || {}; } catch (e) { cart = {}; }
-  Object.keys(cart).forEach(k => { if (!byId(k)) delete cart[k]; });
+  Object.keys(cart).forEach(k => { if (!byId(k)) delete cart[k]; else if (byId(k).numerique) cart[k] = 1; });
   const save = () => { try { localStorage.setItem('fmt-panier', JSON.stringify(cart)); } catch (e) {} };
 
   function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2000); }
-  function add(id){ cart[id] = (cart[id] || 0) + 1; save(); renderCart(); toast('Ajouté au panier : ' + byId(id).titre); }
-  function setQty(id, q){ if (q <= 0) delete cart[id]; else cart[id] = q; save(); renderCart(); }
+  function add(id){
+    const b = byId(id);
+    if (b.numerique && cart[id]) { toast('L\'ebook est déjà dans votre panier'); return; }
+    cart[id] = (cart[id] || 0) + 1; save(); renderCart(); toast('Ajouté au panier : ' + b.titre + (b.numerique ? ' (ebook)' : ''));
+  }
+  function setQty(id, q){ if (q <= 0) delete cart[id]; else cart[id] = byId(id).numerique ? 1 : q; save(); renderCart(); }
 
   function openCart(){ $('#drawer').classList.add('on'); $('#veil').classList.add('on'); }
   function closeCart(){ $('#drawer').classList.remove('on'); $('#veil').classList.remove('on'); }
@@ -369,8 +379,10 @@ details.alt summary{cursor:pointer;text-decoration:underline}
   function totals(ids){
     const livres = ids.reduce((s,id) => s + byId(id).prixAuteur * cart[id], 0);
     // envoi : une seule enveloppe ; on ajoute l'écart « prix livré − prix auteur » le plus élevé du panier
-    const port = mode === 'envoi' ? Math.max(...ids.map(id => byId(id).prixLivre - byId(id).prixAuteur)) : 0;
-    return { livres, port, total: livres + port };
+    // l'ebook n'a pas de frais de port ; un panier uniquement numérique n'a pas de mode de livraison
+    const papier = ids.filter(id => !byId(id).numerique);
+    const port = papier.length && mode === 'envoi' ? Math.max(...papier.map(id => byId(id).prixLivre - byId(id).prixAuteur)) : 0;
+    return { livres, port, total: livres + port, papier: papier.length > 0, ebook: papier.length < ids.length };
   }
   function renderCart(){
     const ids = Object.keys(cart).filter(id => byId(id).disponible && byId(id).prixLivre != null);
@@ -385,24 +397,26 @@ details.alt summary{cursor:pointer;text-decoration:underline}
     $('#cartBody').innerHTML = ids.map(id => { const b = byId(id); const q = cart[id];
       return `<div class="line"><div class="mini">${coverHTML(b)}</div>
         <div><b>${esc(b.titre)}</b><small>${esc(b.sousTitre||'')}</small>
-          <div class="qty"><button data-q="${id}" data-d="-1" aria-label="Moins">−</button><span>${q}</span><button data-q="${id}" data-d="1" aria-label="Plus">+</button></div></div>
+          ${b.numerique ? '<small style="display:block;margin-top:4px;color:var(--gold,#C07A2C)">Exemplaire personnel, envoyé par mail</small>' : `<div class="qty"><button data-q="${id}" data-d="-1" aria-label="Moins">−</button><span>${q}</span><button data-q="${id}" data-d="1" aria-label="Plus">+</button></div>`}</div>
         <div class="lp">${eur(b.prixAuteur * q)}<button class="rm" data-rm="${id}">Retirer</button></div></div>`; }).join('');
     const t = totals(ids);
+    const envoi = t.papier && mode === 'envoi', main = t.papier && mode === 'main';
     $('#cartFoot').innerHTML = `
-      <div class="modes" id="modes">
+      ${t.papier ? `<div class="modes" id="modes">
         <label><input type="radio" name="mode" value="envoi" ${mode==='envoi'?'checked':''}><span><b>Envoi par la poste</b>Lettre suivie, partout en France métropolitaine. Une seule enveloppe pour toute la commande.</span></label>
         <label><input type="radio" name="mode" value="main" ${mode==='main'?'checked':''}><span><b>Remise en main propre — gratuite</b>Selon possibilité : lieu et heure convenus avec l'auteur.</span></label>
-      </div>
-      <div class="sum"><div><span>Livres (prix auteur)</span><span>${eur(t.livres)}</span></div>
-        <div><span>${mode==='envoi' ? 'Envoi' : 'Remise en main propre'}</span><span>${mode==='envoi' ? eur(t.port) : 'offerte'}</span></div></div>
+      </div>` : ''}
+      <div class="sum"><div><span>${t.papier ? (t.ebook ? 'Livres et ebook' : 'Livres (prix auteur)') : 'Ebook'}</span><span>${eur(t.livres)}</span></div>
+        ${t.papier ? `<div><span>${envoi ? 'Envoi' : 'Remise en main propre'}</span><span>${envoi ? eur(t.port) : 'offerte'}</span></div>` : ''}
+        ${t.ebook ? `<div><span>Ebook envoyé par mail</span><span>immédiat</span></div>` : ''}</div>
       <div class="tot"><span>Total</span><span>${eur(t.total)}</span></div>
       ${B.paiement ? `<button class="btn primary" id="pay" type="button" style="margin-top:12px">Payer par carte — ${eur(t.total)}</button>
-      <p class="note">Paiement sécurisé par Stripe. ${mode==='envoi' ? 'Votre adresse de livraison' : 'Vos coordonnées'} et une éventuelle dédicace vous seront demandées sur la page de paiement.</p>
+      <p class="note">Paiement sécurisé par Stripe. ${!t.papier ? 'Votre ebook vous est envoyé par mail, avec vos liens de téléchargement, dès le paiement validé.' : (envoi ? 'Votre adresse de livraison' : 'Vos coordonnées') + ' et une éventuelle dédicace vous seront demandées sur la page de paiement.' + (t.ebook ? ' L\'ebook vous est envoyé par mail dès le paiement.' : '')}</p>
       <details class="alt"><summary>Je préfère commander par mail</summary>` : ''}
       <form class="order" id="order" style="margin-top:12px">
         <div class="two"><input id="o-nom" name="nom" placeholder="Nom et prénom" required autocomplete="name"><input id="o-tel" name="tel" placeholder="Téléphone" autocomplete="tel"></div>
         <input id="o-email" name="email" type="email" placeholder="Adresse e-mail" required autocomplete="email">
-        ${mode==='envoi' ? `<textarea id="o-adresse" name="adresse" placeholder="Adresse de livraison complète" required autocomplete="street-address"></textarea>`
+        ${!t.papier ? '' : envoi ? `<textarea id="o-adresse" name="adresse" placeholder="Adresse de livraison complète" required autocomplete="street-address"></textarea>`
           : `<input id="o-lieu" name="lieu" placeholder="Ville ou lieu souhaité pour la remise">`}
         <textarea id="o-message" name="message" placeholder="Message (dédicace, précisions…)"></textarea>
         <button class="btn primary" type="submit">Envoyer ma commande</button>
@@ -423,7 +437,7 @@ details.alt summary{cursor:pointer;text-decoration:underline}
         const d = document.querySelector('details.alt'); if (d) d.open = true;
       }
     });
-    $('#modes').addEventListener('change', e => { mode = e.target.value; try { localStorage.setItem('fmt-mode', mode); } catch (x) {} renderCart(); });
+    if ($('#modes')) $('#modes').addEventListener('change', e => { mode = e.target.value; try { localStorage.setItem('fmt-mode', mode); } catch (x) {} renderCart(); });
     const f = $('#order');
     Object.entries(client).forEach(([k,v]) => { if (f.elements[k]) f.elements[k].value = v; });
     f.addEventListener('input', e => { client[e.target.name] = e.target.value; });
@@ -431,7 +445,8 @@ details.alt summary{cursor:pointer;text-decoration:underline}
       e.preventDefault();
       const d = Object.fromEntries(new FormData(f));
       const lignes = ids.map(id => { const b = byId(id); return `- ${cart[id]} × ${b.titre}${b.sousTitre ? ' (' + b.sousTitre + ')' : ''} : ${eur(b.prixAuteur * cart[id])}`; }).join('\n');
-      const livr = mode === 'envoi' ? `Envoi par la poste : ${eur(t.port)}\nAdresse :\n${d.adresse}` : `Remise en main propre (gratuite)${d.lieu ? '\nLieu souhaité : ' + d.lieu : ''}`;
+      const livr = (!t.papier ? '' : envoi ? `Envoi par la poste : ${eur(t.port)}\nAdresse :\n${d.adresse}` : `Remise en main propre (gratuite)${d.lieu ? '\nLieu souhaité : ' + d.lieu : ''}`)
+        + (t.ebook ? (t.papier ? '\n' : '') + 'Ebook : à recevoir par mail' : '');
       const corps = `Bonjour,\n\nJe souhaite commander :\n${lignes}\n\nLivres : ${eur(t.livres)}\n${livr}\nTOTAL : ${eur(t.total)}\n\nNom : ${d.nom}\nE-mail : ${d.email}${d.tel ? '\nTéléphone : ' + d.tel : ''}\n${d.message ? '\nMessage : ' + d.message + '\n' : ''}\nMerci de m'envoyer le lien de paiement.\n`;
       location.href = `mailto:${B.contact}?subject=${encodeURIComponent('Commande de livres — ' + d.nom)}&body=${encodeURIComponent(corps)}`;
     });
@@ -447,7 +462,9 @@ details.alt summary{cursor:pointer;text-decoration:underline}
   if (retour === 'merci') {
     cart = {}; save(); renderCart();
     const m = document.createElement('div'); m.className = 'merci';
-    m.textContent = 'Merci pour votre commande ! Vous allez recevoir un reçu par e-mail. L\'auteur vous contactera pour la livraison ou la remise de vos livres.';
+    m.textContent = new URLSearchParams(location.search).has('ebook')
+      ? 'Merci pour votre commande ! Votre ebook vous attend dans votre boîte mail, avec vos liens de téléchargement (pensez à regarder dans les courriers indésirables si vous ne le voyez pas d\'ici quelques minutes).'
+      : 'Merci pour votre commande ! Vous allez recevoir un reçu par e-mail. L\'auteur vous contactera pour la livraison ou la remise de vos livres.';
     document.querySelector('header').after(m);
   } else if (retour === 'annulee') {
     toast('Paiement annulé : votre panier est conservé.');
