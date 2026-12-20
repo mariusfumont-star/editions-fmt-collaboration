@@ -21,6 +21,18 @@ window.BOUTIQUE = {
 
 window.LIVRES = [
   {
+    // Livre fictif pour tester le paiement, visible par tous sur le site : à retirer quand les tests sont finis
+    id: "livre-test",
+    titre: "Livre test",
+    sousTitre: "Article fictif pour essayer le paiement — ne pas expédier",
+    categorie: "Test",
+    format: "Article de test",
+    prixLivre: 1.00, prixAuteur: 1.00, prixAmazon: null,
+    stripe: "", image: "", couleurs: ["#5A5A5A", "#C07A2C"], disponible: true,
+    accroche: "Pour tester la commande et le paiement.",
+    description: "Article fictif à 1 € servant uniquement à tester le paiement, les mails et l'espace administrateur. Aucun livre ne sera envoyé.",
+  },
+  {
     id: "cri-d-un-fils",
     titre: "Le cri d'un fils",
     sousTitre: "Un héritage, une foi, une destinée",
