@@ -429,7 +429,7 @@ details.alt summary{cursor:pointer;text-decoration:underline}
         const r = await fetch(B.paiement, { method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ mode, panier: Object.fromEntries(ids.map(id => [id, cart[id]])) }) });
         const j = await r.json();
-        if (!r.ok || !j.url) throw new Error(j.erreur || 'Erreur');
+        if (!r.ok || !j.url) { console.error('Paiement :', j.erreur, j.detail || ''); throw new Error(j.erreur || 'Erreur'); }
         location.href = j.url;
       } catch (e) {
         pay.disabled = false; pay.textContent = 'Payer par carte — ' + eur(t.total);
