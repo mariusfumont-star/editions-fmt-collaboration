@@ -10,6 +10,7 @@
    - video      : vidéo de présentation (format vertical) dans le dossier video/.
    - ebookDe    : pour un ebook, l'id du livre broché. Les deux partagent alors
                   une seule fiche, avec les boutons « Broché » et « Ebook ».
+   - sansAmazon : true = pas de bouton Amazon dans « Détails ».
    - disponible : false = non commandable ; etat = texte affiché à la place
                   (par défaut « Bientôt disponible »).
    ===================================================================== */
@@ -56,7 +57,7 @@ window.LIVRES = [
     format: "Broché",
     prixLivre: null, prixAuteur: null, prixAmazon: 9.99,
     stripe: "", image: "une-vie-d-impact-2027.jpg", imageDos: "une-vie-d-impact-2027-dos.jpg",
-    disponible: false, etat: "Sortie début 2027",
+    disponible: false, etat: "Sortie début 2027", sansAmazon: true,
     bandeau: "Sortie début 2027",
     accroche: "Avant l'éclat, il y a toujours l'intimité.",
     description: "Cette nouvelle édition enrichie vous conduit en deux temps. D'abord aux sources, dans cinq scènes du livre des Actes : l'attente dans la chambre haute, l'assurance de Pierre et Jean, le jeûne d'Antioche, la fermeté d'Étienne, et Pierre chez Corneille. Puis à travers une année entière : douze chapitres, un par mois, pour croître dans l'intimité avec Dieu, la défendre, en porter le fruit et se tenir prêt pour son retour. Chaque chapitre propose une prière, des questions de réflexion et des lignes pour écrire. À lire seul, au rythme des mois, ou en groupe de maison.",
@@ -112,7 +113,7 @@ window.LIVRES = [
     categorie: "Coloriage",
     format: "Broché · A4 · 4-8 ans",
     prixLivre: null, prixAuteur: null, prixAmazon: null,
-    stripe: "", image: "img/heros-coloriage.jpg", disponible: false,
+    stripe: "", image: "img/heros-coloriage.jpg", disponible: false, sansAmazon: true,
     accroche: "Colorie les héros de la Bible !",
     description: "Joseph, David, Esther, Jonas, Pierre… Les enfants découvrent 12 héros de la Bible qui n'étaient pas parfaits, mais qui ont fait confiance à Dieu. Dans ce livre : 12 grands coloriages, un par page ; une histoire simple et un verset par héros ; des petites activités « À toi ! » ; une prière et 2 pages à dessiner.",
   },

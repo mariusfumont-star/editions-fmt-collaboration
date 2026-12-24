@@ -392,7 +392,7 @@ details.alt summary{cursor:pointer;text-decoration:underline}
         ${priceHTML(b)}
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
           <button class="btn primary" data-add="${b.id}" ${b.disponible?'':'disabled'}>Ajouter au panier</button>
-          ${b.prixAmazon || !b.disponible ? `<a class="btn ghost" href="${B.amazon}" target="_blank" rel="noopener">${b.disponible ? 'Voir sur Amazon' : 'Édition actuelle sur Amazon'}</a>` : ''}
+          ${!b.sansAmazon && (b.prixAmazon || !b.disponible) ? `<a class="btn ghost" href="${B.amazon}" target="_blank" rel="noopener">${b.disponible ? 'Voir sur Amazon' : 'Édition actuelle sur Amazon'}</a>` : ''}
         </div>
         ${b.disponible && !b.numerique ? `<p class="note" style="margin-top:14px">${esc(B.mainPropre)}</p>` : ''}
         ${b.numerique ? `<p class="note" style="margin-top:14px">Paiement sécurisé par carte. Vous préférez le papier ? Choisissez «&nbsp;Broché&nbsp;» ci-dessus.</p>` : ''}
