@@ -91,13 +91,14 @@ footer a{color:inherit}
 #fmsg :is(input,textarea,button):focus-visible{outline:3px solid var(--feuille);outline-offset:2px}
 #fmsg .ok{display:flex;gap:12px;align-items:flex-start;font-weight:400;line-height:1.5}
 #fmsg .ok input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:#8FBF6A}
-#fmsg button{width:100%;font:600 16px Poppins,sans-serif;background:var(--feuille);color:var(--nuit);border:0;border-radius:999px;padding:14px;cursor:pointer}
+#fmsg button,#encore{width:100%;font:600 16px Poppins,sans-serif;background:var(--feuille);color:var(--nuit);border:0;border-radius:999px;padding:14px;cursor:pointer}
 #fmsg button:disabled{opacity:.6}
 .erreur{color:#FFC9B8;font:500 15px/1.5 Poppins,sans-serif;margin:12px 0;min-height:1.5em}
 .erreur a{color:inherit}
 .petit{font:400 14px/1.6 Poppins,sans-serif;color:var(--doux);margin:14px 0 0}
 .petit a{color:inherit}
 .piege{position:absolute;left:-9999px}
+#encore{margin-top:14px}
 #merci{background:var(--eau);border-radius:8px;padding:18px;margin:18px 0 0;font-size:18px}
 .liens{margin:30px 0 0;text-align:center;font:400 15px/2.1 Poppins,sans-serif}
 .liens a{color:var(--doux)}
@@ -129,7 +130,7 @@ footer a{color:inherit}
       <button type="submit">Envoyer mon message</button>
       <p class="petit">Ton message est effacé au plus tard après 12 mois. Pour l’effacer avant, écris à <a href="mailto:contact@fmt-editions.fr">contact@fmt-editions.fr</a>. Si tu as moins de 15 ans, demande l’accord d’un parent. En cas de détresse, le 3114 répond jour et nuit ; en cas de danger, le 112.</p>
     </form>
-    <p id="merci" tabindex="-1" hidden></p>
+    <div id="suite" hidden><p id="merci" tabindex="-1"></p><button type="button" id="encore">Écrire un autre message</button></div>
   </details>
   <p class="liens" id="fliens"></p>
 </section>
@@ -290,8 +291,9 @@ function viser(){
 function lister(){ document.querySelectorAll('.lecteur').forEach(function(z){ charge(z,'arbre-saison-'+z.dataset.n,'Message d’ouverture de la saison '+z.dataset.n); }); }
 document.addEventListener('ended',function(e){ if(e.target.closest('#fzone')) document.getElementById('fin').hidden=false; },true);
 (function(){
-  var f=document.getElementById('fmsg'), ok=document.getElementById('merci'), er=f.querySelector('.erreur'), b=f.querySelector('button');
-  addEventListener('hashchange',function(){ f.hidden=false; ok.hidden=true; er.textContent=''; });
+  var f=document.getElementById('fmsg'), ok=document.getElementById('merci'), su=document.getElementById('suite'), er=f.querySelector('.erreur'), b=f.querySelector('button');
+  addEventListener('hashchange',function(){ f.hidden=false; su.hidden=true; er.textContent=''; });
+  document.getElementById('encore').onclick=function(){ su.hidden=true; f.hidden=false; f.elements.message.focus(); };
   f.addEventListener('submit',function(e){
     e.preventDefault(); var d=f.elements, faux=function(t,c){ er.textContent=t; c.focus(); };
     er.textContent='';
@@ -307,7 +309,7 @@ document.addEventListener('ended',function(e){ if(e.target.closest('#fzone')) do
       fini();
       if(!r.ok){ if(r.status===400||r.status===429){ er.textContent=j.erreur||'Vérifie ton message.'; return; } throw 0; }
       ok.textContent='Merci '+d.prenom.value.trim()+', j’ai bien reçu ton message. Je te réponds par e-mail dès que je peux. Regarde aussi dans tes courriers indésirables.';
-      f.reset(); f.hidden=true; ok.hidden=false; ok.focus();
+      d.message.value=''; f.hidden=true; su.hidden=false; ok.focus();
     }); })
     .catch(function(){ fini(); er.innerHTML='Ton message n’est pas parti, mais il est toujours là. Réessaie dans un instant, ou écris à <a href="mailto:contact@fmt-editions.fr">contact@fmt-editions.fr</a>.'; });
   });
