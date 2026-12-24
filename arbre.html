@@ -103,6 +103,23 @@ footer a{color:inherit}
 .liens{margin:30px 0 0;text-align:center;font:400 15px/2.1 Poppins,sans-serif}
 .liens a{color:var(--doux)}
 @media (prefers-reduced-motion:reduce){.arbre52 .neuve{animation:none}}
+
+.reelyt{position:relative;width:100%;max-width:270px;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#1F5A5C}
+.reelyt button{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:30px 18px 26px;text-align:center;color:#F3F1E4;background:linear-gradient(#1F5A5C 0 68%,#2B7174 68%)}
+.reelyt button:focus-visible{outline:3px solid #C9D66B;outline-offset:-6px;border-radius:12px}
+.reelyt svg{width:84px;fill:#C9D66B;stroke:#C9D66B;stroke-width:1.4;stroke-linecap:round}
+.reelyt b{font:600 27px/1.2 Lora,serif}
+.reelyt i{width:66px;height:66px;border-radius:50%;background:#C9D66B;display:grid;place-items:center;transition:transform .15s}
+.reelyt i::before{content:"";border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent #143C3A;margin-left:5px}
+.reelyt button:hover i{transform:scale(1.07)}
+.reelyt small{font:500 13px Poppins,sans-serif}
+.reelyt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#freel{margin:30px 0 0;text-align:center}
+#freel h2{font:600 24px/1.25 Lora,serif;margin:0 0 6px}
+#freel p{margin:0 0 16px;font-size:17px}
+#freel .reelyt{margin:0 auto}
+#freel .petit{margin:12px 0 0;font-size:14px}
+#freel[hidden]{display:none}
 </style>
 <script>if(/^#(semaine|saison)-\d+$/.test(location.hash))document.documentElement.classList.add('seul')</script>
 </head>
@@ -117,6 +134,12 @@ footer a{color:inherit}
   <p id="fin" hidden>On ne lâche rien, on continue.</p>
   <blockquote id="fverset"></blockquote>
   <p class="pas" id="fpas"></p>
+  <section id="freel" hidden>
+    <h2>Pour aller plus loin</h2>
+    <p>Un extrait d’une de mes prédications, sur l’arbre et son fruit.</p>
+    <div class="reelyt" data-yt="ZQuHso2vMfM"><button type="button" aria-label="Lire la vidéo : Les fruits que tu portes"><svg viewBox="0 0 60 26" aria-hidden="true"><path d="M30 25V6M30 16C22 16 16 12 14 4c9 0 15 4 16 12zM30 12c1-7 7-11 15-11-1 8-7 12-15 11z"/></svg><b>Les fruits<br>que tu portes</b><i aria-hidden="true"></i><small>Grégory en prédication</small></button></div>
+    <p class="petit">Vidéo : Église Mont des Oliviers Paris. <a href="https://www.youtube.com/shorts/ZQuHso2vMfM" target="_blank" rel="noopener">Voir sur YouTube</a></p>
+  </section>
   <details id="ecrire">
     <summary>Écris-moi, je te réponds</summary>
     <form id="fmsg" novalidate>
@@ -314,6 +337,21 @@ document.addEventListener('ended',function(e){ if(e.target.closest('#fzone')) do
     .catch(function(){ fini(); er.innerHTML='Ton message n’est pas parti, mais il est toujours là. Réessaie dans un instant, ou écris à <a href="mailto:contact@fmt-editions.fr">contact@fmt-editions.fr</a>.'; });
   });
 })();
+
+(function(){
+  var modele=new WeakMap();
+  window.fermerReel=function(){ document.querySelectorAll('.reelyt').forEach(function(r){ if(modele.has(r)) r.innerHTML=modele.get(r); }); };
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.reelyt button'); if(!b) return;
+    var r=b.parentNode, f=document.createElement('iframe'); modele.set(r,r.innerHTML);
+    document.querySelectorAll('audio').forEach(function(a){ a.pause(); });
+    f.src='https://www.youtube-nocookie.com/embed/'+r.dataset.yt+'?autoplay=1&playsinline=1&rel=0';
+    f.title='Vidéo : Les fruits que tu portes'; f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true;
+    f.referrerPolicy='strict-origin-when-cross-origin'; r.replaceChildren(f);
+  });
+})();
+function reel(){ fermerReel(); document.getElementById('freel').hidden=!/^#saison-[13]$/.test(location.hash); }
+addEventListener('hashchange',reel); reel();
 addEventListener('hashchange',viser); viser();
 </script>
 </body>
