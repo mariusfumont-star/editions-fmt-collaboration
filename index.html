@@ -75,6 +75,7 @@ section{padding:56px 0}
 .cover{grid-template:minmax(0,1fr)/minmax(0,1fr)}
 .cover img{width:100%;height:100%;object-fit:contain}
 .cover{position:relative}
+.band[hidden]{display:none}
 .band{position:absolute;left:0;right:0;bottom:14%;background:var(--gold);color:#fff;text-align:center;font:600 12px/1.3 Poppins,sans-serif;letter-spacing:.03em;padding:8px 10px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .band small{display:block;font:italic 400 11px Lora,serif;letter-spacing:0;opacity:.95}
 .gen{aspect-ratio:3/4.1;width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:12% 10%;color:#fff;text-align:center;border-radius:2px}
@@ -89,6 +90,8 @@ section{padding:56px 0}
 .formats button{flex:1;min-height:38px;border:0;border-radius:999px;background:none;color:var(--navy);font:500 14px Poppins,sans-serif;cursor:pointer}
 .formats button[aria-pressed=true]{background:var(--navy);color:#fff}
 .formats button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.faces{width:100%;max-width:280px;margin:12px 0 0;background:#fff}
+.agr{font:500 13px Poppins,sans-serif;color:var(--navy);margin-top:4px}
 .dgrid .formats{max-width:280px;margin:16px 0 14px}
 .price{margin-top:auto;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .price .p{font:600 20px Poppins,sans-serif;color:var(--navy)}
@@ -380,6 +383,8 @@ details.alt summary{cursor:pointer;text-decoration:underline}
     const p = racine(b0), b = choisi(p);
     dlg.innerHTML = `<button class="x" aria-label="Fermer">×</button><div class="dgrid">
       <div class="left"><div class="cover">${coverHTML(p)}${bandHTML(p)}${ebookDe(p.id) ? '' : badgeHTML(p)}</div>
+        ${p.imageDos ? `<div class="formats faces" role="group" aria-label="Voir la couverture"><button type="button" data-face="${p.image}" aria-pressed="true">Devant</button><button type="button" data-face="${p.imageDos}" aria-pressed="false">Dos</button></div>
+        <a class="agr" href="${p.image}" target="_blank" rel="noopener">Agrandir</a>` : ''}
         ${b.video ? `<figure class="reel"><video src="${b.video}" poster="${b.videoImage||''}" controls playsinline preload="none"></video><figcaption>Découvrez le livre en vidéo</figcaption></figure>` : ''}</div>
       <div class="right"><div class="cat">${esc(b.categorie)}</div><h3>${esc(p.titre)}</h3><p class="st">${esc(p.sousTitre||'')}</p>
         ${formatsHTML(p)}<p class="acc">${esc(b.accroche||'')}</p><p>${esc(b.description)}</p>
@@ -395,6 +400,14 @@ details.alt summary{cursor:pointer;text-decoration:underline}
         </div></div></div>`;
     if (!dlg.open) dlg.showModal();
   }
+  dlg.addEventListener('click', e => {
+    const f = e.target.closest('[data-face]'); if (!f) return;
+    const dos = f.textContent === 'Dos', im = dlg.querySelector('.cover img'), bande = dlg.querySelector('.cover .band');
+    im.src = f.dataset.face; im.alt = (dos ? 'Dos du livre : ' : 'Couverture : ') + dlg.querySelector('h3').textContent;
+    if (bande) bande.hidden = dos;
+    dlg.querySelector('.agr').href = f.dataset.face;
+    dlg.querySelectorAll('[data-face]').forEach(x => x.setAttribute('aria-pressed', x === f));
+  });
   dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('.x')) dlg.close(); });
   dlg.addEventListener('close', () => dlg.querySelectorAll('video').forEach(v => v.pause()));
 

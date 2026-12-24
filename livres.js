@@ -6,6 +6,7 @@
    - prixAmazon : prix sur Amazon, pour mémoire (non affiché).
    - stripe     : lien de paiement Stripe du livre (vide = commande par mail).
    - image      : couverture dans le dossier img/ (vide = couverture dessinée).
+   - imageDos   : dos de couverture (facultatif), visible dans « Détails ».
    - video      : vidéo de présentation (format vertical) dans le dossier video/.
    - ebookDe    : pour un ebook, l'id du livre broché. Les deux partagent alors
                   une seule fiche, avec les boutons « Broché » et « Ebook ».
@@ -50,14 +51,15 @@ window.LIVRES = [
   {
     id: "une-vie-d-impact",
     titre: "Une vie d'impact",
-    sousTitre: "par l'intimité avec Dieu",
+    sousTitre: "par l'intimité avec Dieu — Nouvelle édition enrichie",
     categorie: "Vie chrétienne",
-    format: "Broché · A5",
+    format: "Broché",
     prixLivre: null, prixAuteur: null, prixAmazon: 9.99,
-    stripe: "", image: "img/une-vie-d-impact.jpg", disponible: false, etat: "Nouvelle édition à venir",
-    bandeau: "Nouvelle édition enrichie à venir",
-    accroche: "L'impact naît de l'intimité.",
-    description: "À partir de cinq scènes du livre des Actes (la Pentecôte, Pierre et Jean, l'envoi de Paul et Barnabas, Étienne, Pierre et Corneille), ce livre montre que l'influence de l'Église primitive était le débordement de sa communion avec Dieu. Chaque chapitre se termine par une question de réflexion et des lignes pour noter le fruit de sa méditation. Une nouvelle édition enrichie est à venir : elle ajoute douze mois de méditations pour croître dans l'intimité avec Dieu, la direction de l'intercession et un journal d'intimité.",
+    stripe: "", image: "une-vie-d-impact-2027.jpg", imageDos: "une-vie-d-impact-2027-dos.jpg",
+    disponible: false, etat: "Sortie début 2027",
+    bandeau: "Sortie début 2027",
+    accroche: "Avant l'éclat, il y a toujours l'intimité.",
+    description: "Cette nouvelle édition enrichie vous conduit en deux temps. D'abord aux sources, dans cinq scènes du livre des Actes : l'attente dans la chambre haute, l'assurance de Pierre et Jean, le jeûne d'Antioche, la fermeté d'Étienne, et Pierre chez Corneille. Puis à travers une année entière : douze chapitres, un par mois, pour croître dans l'intimité avec Dieu, la défendre, en porter le fruit et se tenir prêt pour son retour. Chaque chapitre propose une prière, des questions de réflexion et des lignes pour écrire. À lire seul, au rythme des mois, ou en groupe de maison.",
   },
   {
     id: "heros-pas-parfaits",
