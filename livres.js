@@ -7,6 +7,8 @@
    - stripe     : lien de paiement Stripe du livre (vide = commande par mail).
    - image      : couverture dans le dossier img/ (vide = couverture dessinée).
    - video      : vidéo de présentation (format vertical) dans le dossier video/.
+   - ebookDe    : pour un ebook, l'id du livre broché. Les deux partagent alors
+                  une seule fiche, avec les boutons « Broché » et « Ebook ».
    - disponible : false = non commandable ; etat = texte affiché à la place
                   (par défaut « Bientôt disponible »).
    ===================================================================== */
@@ -38,7 +40,7 @@ window.LIVRES = [
     sousTitre: "Ebook · EPUB + PDF",
     categorie: "Vie chrétienne",
     format: "Ebook · EPUB (liseuse, téléphone, tablette) + PDF (ordinateur, impression) · téléchargement immédiat",
-    numerique: true,
+    numerique: true, ebookDe: "cri-d-un-fils",
     prixLivre: 5.99, prixAuteur: 5.99, prixAmazon: null,
     stripe: "", image: "img/cri.jpg", disponible: true, badge: "Ebook",
     video: "video/cri-d-un-fils-reel.mp4", videoImage: "video/cri-d-un-fils-reel.jpg",
