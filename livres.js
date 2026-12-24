@@ -42,7 +42,7 @@ window.LIVRES = [
     categorie: "Vie chrétienne",
     format: "Ebook · EPUB (liseuse, téléphone, tablette) + PDF (ordinateur, impression) · téléchargement immédiat",
     numerique: true, ebookDe: "cri-d-un-fils",
-    prixLivre: 5.99, prixAuteur: 5.99, prixAmazon: null,
+    prixLivre: 7.99, prixAuteur: 7.99, prixAmazon: null,
     stripe: "", image: "img/cri.jpg", disponible: true, badge: "Ebook",
     video: "video/cri-d-un-fils-reel.mp4", videoImage: "video/cri-d-un-fils-reel.jpg",
     accroche: "Le même livre, à lire tout de suite sur votre téléphone, votre tablette ou votre liseuse.",
