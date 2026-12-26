@@ -11,6 +11,8 @@
    - ebookDe    : pour un ebook, l'id du livre broché. Les deux partagent alors
                   une seule fiche, avec les boutons « Broché » et « Ebook ».
    - sansAmazon : true = pas de bouton Amazon dans « Détails ».
+   - extrait    : PDF gratuit ; remplace le bouton « Ajouter » tant que le livre
+                  n'est pas disponible, et s'ajoute dans « Détails ».
    - disponible : false = non commandable ; etat = texte affiché à la place
                   (par défaut « Bientôt disponible »).
    ===================================================================== */
@@ -24,6 +26,20 @@ window.BOUTIQUE = {
 };
 
 window.LIVRES = [
+  {
+    id: "comme-un-arbre-plante",
+    titre: "Comme un arbre planté",
+    sousTitre: "52 semaines pour grandir dans l'intimité avec Dieu",
+    categorie: "Vie chrétienne",
+    format: "Agenda chrétien perpétuel · Broché · 15 × 23 cm · 216 pages",
+    prixLivre: null, prixAuteur: null, prixAmazon: 12.99,
+    stripe: "", image: "comme-un-arbre-plante.jpg", imageDos: "comme-un-arbre-plante-dos.jpg",
+    disponible: false, etat: "Bientôt disponible", sansAmazon: true,
+    bandeau: "Nouveau",
+    extrait: "comme-un-arbre-plante-4-semaines.pdf",
+    accroche: "Un agenda où le temps avec Dieu vient en premier.",
+    description: "Chaque semaine s'ouvre sur un verset, une méditation et un pas concret, avec un message audio de Grégory à écouter en visant le QR code. Vous y trouverez aussi un plan de lecture de la Bible, des pages pour vos prières et leurs réponses, 52 pages de notes de prédication et un arbre à colorier, une feuille par semaine. Rien n'est daté : vous commencez quand vous voulez. Et vous pouvez commencer dès maintenant, avec les 4 premières semaines offertes, à imprimer.",
+  },
   {
     id: "cri-d-un-fils",
     titre: "Le cri d'un fils",

@@ -343,7 +343,7 @@ details.alt summary{cursor:pointer;text-decoration:underline}
   }
 
   // Couvertures du bandeau
-  const vitrine = ['une-vie-d-impact','cri-d-un-fils','coloriage-at'].map(byId).filter(Boolean);
+  const vitrine = ['une-vie-d-impact','comme-un-arbre-plante','cri-d-un-fils'].map(byId).filter(Boolean);
   $('#stack').innerHTML = vitrine.map((b,i) => b.image ? `<img class="s${i+1}" src="${b.image}" alt="">` :
     `<div class="s${i+1}" style="position:absolute;width:210px">${coverHTML(b)}</div>`).join('');
   $('#stack').querySelectorAll('div.s1,div.s2,div.s3').forEach(d => d.firstElementChild.style.boxShadow = 'var(--shadow)');
@@ -370,7 +370,7 @@ details.alt summary{cursor:pointer;text-decoration:underline}
         ${formatsHTML(b)}${priceHTML(choisi(b))}
         <div class="actions">
           <button class="btn ghost" data-open="${b.id}">Détails</button>
-          <button class="btn primary" data-add="${choisi(b).id}" ${choisi(b).disponible ? '' : 'disabled'}>Ajouter</button>
+          ${b.extrait && !b.disponible ? `<a class="btn primary" href="${b.extrait}" target="_blank" rel="noopener">PDF offert</a>` : `<button class="btn primary" data-add="${choisi(b).id}" ${choisi(b).disponible ? '' : 'disabled'}>Ajouter</button>`}
         </div>
       </article>`).join('');
   }
@@ -391,7 +391,8 @@ details.alt summary{cursor:pointer;text-decoration:underline}
         <p class="fmt">${esc(b.format)}</p>
         ${priceHTML(b)}
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
-          <button class="btn primary" data-add="${b.id}" ${b.disponible?'':'disabled'}>Ajouter au panier</button>
+          ${b.extrait && !b.disponible ? '' : `<button class="btn primary" data-add="${b.id}" ${b.disponible?'':'disabled'}>Ajouter au panier</button>`}
+          ${b.extrait ? `<a class="btn ${b.disponible ? 'ghost' : 'primary'}" href="${b.extrait}" target="_blank" rel="noopener">4 semaines offertes (PDF)</a>` : ''}
           ${!b.sansAmazon && (b.prixAmazon || !b.disponible) ? `<a class="btn ghost" href="${B.amazon}" target="_blank" rel="noopener">${b.disponible ? 'Voir sur Amazon' : 'Édition actuelle sur Amazon'}</a>` : ''}
         </div>
         ${b.disponible && !b.numerique ? `<p class="note" style="margin-top:14px">${esc(B.mainPropre)}</p>` : ''}
