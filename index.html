@@ -334,6 +334,8 @@ details.alt summary{cursor:pointer;text-decoration:underline}
       `<button type="button" data-fmt="${x.id}" aria-pressed="${x === c}">${t}</button>`).join('')}</div>`;
   }
   function priceHTML(b){
+    if (!b.disponible && b.lienAmazon) return `<div class="price"><span class="p">${eur(b.prixAmazon)}</span><span class="u">sur Amazon</span></div>
+      <div class="mp">${esc(b.etat || '')}</div>`;
     if (!b.disponible) return `<div class="price"><span class="tag">${esc(b.etat || 'Bientôt disponible')}</span></div>`;
     if (b.prixLivre == null) return `<div class="price"><span class="q">Prix sur demande</span></div>`;
     if (b.numerique) return `<div class="price"><span class="p">${eur(b.prixLivre)}</span><span class="u">ebook</span></div>
@@ -370,7 +372,7 @@ details.alt summary{cursor:pointer;text-decoration:underline}
         ${formatsHTML(b)}${priceHTML(choisi(b))}
         <div class="actions">
           <button class="btn ghost" data-open="${b.id}">Détails</button>
-          ${b.extrait && !b.disponible ? `<a class="btn primary" href="${b.extrait}" target="_blank" rel="noopener">PDF offert</a>` : `<button class="btn primary" data-add="${choisi(b).id}" ${choisi(b).disponible ? '' : 'disabled'}>Ajouter</button>`}
+          ${b.lienAmazon && !b.disponible ? `<a class="btn primary" href="${b.lienAmazon}" target="_blank" rel="noopener">Amazon</a>` : `<button class="btn primary" data-add="${choisi(b).id}" ${choisi(b).disponible ? '' : 'disabled'}>Ajouter</button>`}
         </div>
       </article>`).join('');
   }
@@ -391,9 +393,9 @@ details.alt summary{cursor:pointer;text-decoration:underline}
         <p class="fmt">${esc(b.format)}</p>
         ${priceHTML(b)}
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
-          ${b.extrait && !b.disponible ? '' : `<button class="btn primary" data-add="${b.id}" ${b.disponible?'':'disabled'}>Ajouter au panier</button>`}
-          ${b.extrait ? `<a class="btn ${b.disponible ? 'ghost' : 'primary'}" href="${b.extrait}" target="_blank" rel="noopener">4 semaines offertes (PDF)</a>` : ''}
-          ${!b.sansAmazon && (b.prixAmazon || !b.disponible) ? `<a class="btn ghost" href="${B.amazon}" target="_blank" rel="noopener">${b.disponible ? 'Voir sur Amazon' : 'Édition actuelle sur Amazon'}</a>` : ''}
+          ${b.lienAmazon && !b.disponible ? `<a class="btn primary" href="${b.lienAmazon}" target="_blank" rel="noopener">Acheter sur Amazon</a>` : `<button class="btn primary" data-add="${b.id}" ${b.disponible?'':'disabled'}>Ajouter au panier</button>`}
+          ${b.extrait ? `<a class="btn ghost" href="${b.extrait}" target="_blank" rel="noopener">4 semaines offertes (PDF)</a>` : ''}
+          ${!b.sansAmazon && !(b.lienAmazon && !b.disponible) && (b.prixAmazon || !b.disponible) ? `<a class="btn ghost" href="${b.lienAmazon || B.amazon}" target="_blank" rel="noopener">${b.disponible ? 'Voir sur Amazon' : 'Édition actuelle sur Amazon'}</a>` : ''}
         </div>
         ${b.disponible && !b.numerique ? `<p class="note" style="margin-top:14px">${esc(B.mainPropre)}</p>` : ''}
         ${b.numerique ? `<p class="note" style="margin-top:14px">Paiement sécurisé par carte. Vous préférez le papier ? Choisissez «&nbsp;Broché&nbsp;» ci-dessus.</p>` : ''}

@@ -11,8 +11,9 @@
    - ebookDe    : pour un ebook, l'id du livre broché. Les deux partagent alors
                   une seule fiche, avec les boutons « Broché » et « Ebook ».
    - sansAmazon : true = pas de bouton Amazon dans « Détails ».
-   - extrait    : PDF gratuit ; remplace le bouton « Ajouter » tant que le livre
-                  n'est pas disponible, et s'ajoute dans « Détails ».
+   - lienAmazon : page Amazon du livre. Tant qu'il n'est pas vendu ici, la fiche montre
+                  son prix Amazon et un bouton « Amazon ».
+   - extrait    : PDF gratuit, proposé dans « Détails ».
    - disponible : false = non commandable ; etat = texte affiché à la place
                   (par défaut « Bientôt disponible »).
    ===================================================================== */
@@ -34,7 +35,8 @@ window.LIVRES = [
     format: "Agenda chrétien perpétuel · Broché · 15 × 23 cm · 216 pages",
     prixLivre: null, prixAuteur: null, prixAmazon: 12.99,
     stripe: "", image: "comme-un-arbre-plante.jpg", imageDos: "comme-un-arbre-plante-dos.jpg",
-    disponible: false, etat: "Bientôt disponible", sansAmazon: true,
+    disponible: false, etat: "Bientôt en vente directe ici",
+    lienAmazon: "https://www.amazon.fr/dp/B0HXV8CFGD",
     bandeau: "Nouveau",
     extrait: "comme-un-arbre-plante-4-semaines.pdf",
     accroche: "Un agenda où le temps avec Dieu vient en premier.",
