@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Commandes — Éditions FMT Collaboration</title>
+<title>Commandes et visites — Éditions FMT Collaboration</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
@@ -35,6 +35,15 @@ input:focus,select:focus,textarea:focus,.btn:focus-visible{outline:2px solid var
 .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .stat b{display:block;font:700 26px Lora,serif;color:var(--navy)}
 .stat span{font-size:13px;color:var(--muted)}
+.vis{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:22px}
+.vis h2{font:700 19px Lora,serif;color:var(--navy);margin:0 0 12px}
+.vis .nb{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:18px}
+.vis .nb b{display:block;font:700 26px/1.2 Lora,serif;color:var(--navy)}
+.vis .nb span,.vis p{font-size:13px;color:var(--muted)}
+.vis p{margin:8px 0 0}
+.bars{display:flex;align-items:flex-end;gap:3px;height:90px;border-bottom:1px solid var(--line)}
+.bars i{flex:1;background:var(--gold);border-radius:3px 3px 0 0;min-height:0}
+.axe{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
 .chip{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:8px 14px;font:500 13px Poppins,sans-serif;cursor:pointer;min-height:40px}
 .chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
@@ -73,7 +82,7 @@ input:focus,select:focus,textarea:focus,.btn:focus-visible{outline:2px solid var
 </style>
 </head>
 <body>
-<header><div class="bar"><b>Commandes de livres</b><span><a href="./">Voir le site</a> · <a href="#" id="logout">Se déconnecter</a></span></div></header>
+<header><div class="bar"><b>Commandes de livres</b><span><a href="./">Voir le site</a> · <a href="messages.html">Messages</a> · <a href="#" id="logout">Se déconnecter</a></span></div></header>
 <main>
   <form id="login" hidden>
     <h1>Espace administrateur</h1>
@@ -86,6 +95,7 @@ input:focus,select:focus,textarea:focus,.btn:focus-visible{outline:2px solid var
     <div class="err" id="err"></div>
   </form>
   <section id="app" hidden>
+    <section class="vis" id="visites" aria-label="Visites du site"></section>
     <div class="stats" id="stats"></div>
     <div class="tools">
       <div id="filters"></div>
@@ -123,7 +133,8 @@ input:focus,select:focus,textarea:focus,.btn:focus-visible{outline:2px solid var
     $('#refresh').disabled = true; $('#refresh').textContent = 'Chargement…';
     try {
       data = await api('GET');
-      $('#login').hidden = true; $('#app').hidden = false; render();
+      $('#login').hidden = true; $('#app').hidden = false; render(); visites();
+      try { localStorage.setItem('fmt-auteur', '1'); } catch (x) {} // vos propres visites ne sont pas comptées sur cet appareil
     } catch (e) {
       if (e.code === 401) { try { sessionStorage.removeItem('fmt-admin'); } catch (x) {} showLogin('Mot de passe incorrect.'); }
       else showLogin(e.message === 'Failed to fetch' ? 'Service injoignable. Réessayez dans un instant.' : e.message);
@@ -140,6 +151,22 @@ input:focus,select:focus,textarea:focus,.btn:focus-visible{outline:2px solid var
   $('#logout').addEventListener('click', e => { e.preventDefault(); mdp = ''; try { sessionStorage.removeItem('fmt-admin'); } catch (x) {} showLogin(); });
   $('#refresh').addEventListener('click', charger);
   $('#q').addEventListener('input', e => { q = e.target.value.toLowerCase(); renderList(); });
+
+  async function visites() {
+    const z = $('#visites');
+    try {
+      const r = await fetch('https://boite-paiement.vercel.app/api/visites', { headers: { 'X-Admin': mdp } });
+      if (!r.ok) throw 0;
+      const v = await r.json(), J = v.jours, som = n => J.slice(-n).reduce((s, j) => s + j.visites, 0), max = Math.max(1, ...J.map(j => j.visites));
+      const n = x => Number(x || 0).toLocaleString('fr-FR'), d = j => new Date(j + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+      const top = Object.entries(v.lieux).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([l, x]) => `${esc(l.replace('-', ' '))} (${n(x)})`).join(', ');
+      z.innerHTML = `<h2>Visites du site</h2>
+        <div class="nb">${[[som(1), "aujourd'hui"], [som(7), 'sur 7 jours'], [som(30), 'sur 30 jours'], [v.total, 'depuis le début']].map(([x, l]) => `<div><b>${n(x)}</b><span>${l}</span></div>`).join('')}</div>
+        <div class="bars" role="img" aria-label="Visites par jour sur 30 jours, maximum ${n(max)}">${J.map(j => `<i style="height:${j.visites ? Math.max(4, j.visites / max * 100) : 0}%" title="${d(j.jour)} : ${n(j.visites)}"></i>`).join('')}</div>
+        <div class="axe"><span>${d(J[0].jour)}</span><span>aujourd'hui</span></div>
+        <p>Pages ouvertes depuis le début : accueil ${n(v.pages.accueil)}, agenda ${n(v.pages.arbre)}.${top ? ' Les plus ouvertes dans l\'agenda : ' + top + '.' : ''}</p>`;
+    } catch (e) { z.innerHTML = '<h2>Visites du site</h2><p>Le compteur ne répond pas pour le moment. Les commandes ci-dessous ne sont pas touchées.</p>'; }
+  }
 
   function render() {
     const C = data.commandes;

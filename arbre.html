@@ -354,5 +354,17 @@ function reel(){ fermerReel(); document.getElementById('freel').hidden=!/^#saiso
 addEventListener('hashchange',reel); reel();
 addEventListener('hashchange',viser); viser();
 </script>
+<script>
+// Compteur de visites : de simples totaux, sans cookie ni identifiant. Les appareils de l'auteur ne sont pas comptés.
+(function(){
+  try{ if(localStorage.getItem('fmt-auteur')) return; }catch(e){}
+  var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};
+  if(navigator.webdriver||nav.type==='reload'||nav.type==='back_forward'||/[?&]commande=/.test(location.search)||location.hostname!=='fmt-editions.fr') return;
+  var u='https://boite-paiement.vercel.app/api/visites';
+  function envoyer(entree){ fetch(u,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({page:'arbre',entree:entree,lieu:location.hash.slice(1)})}).catch(function(){}); }
+  envoyer(document.referrer.indexOf(location.origin+'/')!==0);
+  addEventListener('hashchange',function(){ envoyer(false); });
+})();
+</script>
 </body>
 </html>
