@@ -191,14 +191,8 @@ dialog.detail::backdrop{background:rgba(20,26,44,.55)}
 .df{border-top:1px solid var(--line);padding:16px 22px 20px;background:#FCFAF6}
 .tot{display:flex;justify-content:space-between;font:600 16px Poppins,sans-serif;color:var(--navy)}
 .note{font:400 12.5px/1.5 Poppins,sans-serif;color:var(--muted);margin:8px 0 12px}
-form.order{display:grid;gap:8px;margin-bottom:12px}
-form.order input,form.order textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:400 14px Poppins,sans-serif;background:#fff}
-form.order textarea{min-height:58px;resize:vertical}
-form.order .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .df .btn{width:100%;justify-content:center;margin-top:6px}
 .toast:not(.on){visibility:hidden}
-details.alt{margin-top:12px;font:500 13px Poppins,sans-serif;color:var(--navy)}
-details.alt summary{cursor:pointer;text-decoration:underline}
 .merci{background:var(--ok);color:#fff;text-align:center;padding:14px 20px;font:500 15px Poppins,sans-serif}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;font:500 14px Poppins,sans-serif;z-index:60;transition:.25s;box-shadow:var(--shadow)}
 .toast.on{transform:translateX(-50%)}
@@ -276,7 +270,7 @@ details.alt summary{cursor:pointer;text-decoration:underline}
       <div class="steps">
         <div class="step"><div class="n">1</div><h3>Choisissez vos livres</h3><p>Ajoutez au panier les livres qui vous intéressent. Plusieurs livres partent dans une seule enveloppe.</p></div>
         <div class="step"><div class="n">2</div><h3>Envoi ou main propre</h3><p>Recevez vos livres par la poste, ou récupérez-les gratuitement auprès de l'auteur, selon possibilité.</p></div>
-        <div class="step"><div class="n">3</div><h3>Payez en toute sécurité</h3><p>Envoyez votre commande : l'auteur vous répond avec un lien de paiement par carte bancaire, via Stripe.</p></div>
+        <div class="step"><div class="n">3</div><h3>Payez en toute sécurité</h3><p>Réglez tout de suite par carte bancaire, sur la page sécurisée de Stripe.</p></div>
         <div class="step"><div class="n">4</div><h3>Recevez vos livres</h3><p id="shipText">Envoi postal en lettre suivie.</p></div>
       </div>
     </div>
@@ -445,7 +439,7 @@ details.alt summary{cursor:pointer;text-decoration:underline}
   $('#openCart').onclick = openCart; $('#closeCart').onclick = closeCart; $('#veil').onclick = closeCart;
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCart(); });
 
-  let client = {}, mode = 'envoi';
+  let mode = 'envoi';
   try { mode = localStorage.getItem('fmt-mode') || 'envoi'; } catch (e) {}
   function totals(ids){
     const livres = ids.reduce((s,id) => s + byId(id).prixAuteur * cart[id], 0);
@@ -481,18 +475,8 @@ details.alt summary{cursor:pointer;text-decoration:underline}
         ${t.papier ? `<div><span>${envoi ? 'Envoi' : 'Remise en main propre'}</span><span>${envoi ? eur(t.port) : 'offerte'}</span></div>` : ''}
         ${t.ebook ? `<div><span>Ebook envoyé par mail</span><span>immédiat</span></div>` : ''}</div>
       <div class="tot"><span>Total</span><span>${eur(t.total)}</span></div>
-      ${B.paiement ? `<button class="btn primary" id="pay" type="button" style="margin-top:12px">Payer par carte — ${eur(t.total)}</button>
-      <p class="note">Paiement sécurisé par Stripe. ${!t.papier ? 'Votre ebook vous est envoyé par mail, avec vos liens de téléchargement, dès le paiement validé.' : (envoi ? 'Votre adresse de livraison' : 'Vos coordonnées') + ' et une éventuelle dédicace vous seront demandées sur la page de paiement.' + (t.ebook ? ' L\'ebook vous est envoyé par mail dès le paiement.' : '')}</p>
-      <details class="alt"><summary>Je préfère commander par mail</summary>` : ''}
-      <form class="order" id="order" style="margin-top:12px">
-        <div class="two"><input id="o-nom" name="nom" placeholder="Nom et prénom" required autocomplete="name"><input id="o-tel" name="tel" placeholder="Téléphone" autocomplete="tel"></div>
-        <input id="o-email" name="email" type="email" placeholder="Adresse e-mail" required autocomplete="email">
-        ${!t.papier ? '' : envoi ? `<textarea id="o-adresse" name="adresse" placeholder="Adresse de livraison complète" required autocomplete="street-address"></textarea>`
-          : `<input id="o-lieu" name="lieu" placeholder="Ville ou lieu souhaité pour la remise">`}
-        <textarea id="o-message" name="message" placeholder="Message (dédicace, précisions…)"></textarea>
-        <button class="btn primary" type="submit">Envoyer ma commande</button>
-      </form>
-      <p class="note">Votre messagerie s'ouvre avec la commande prête à envoyer à ${esc(B.contact)}. L'auteur vous répond avec un lien de paiement sécurisé par carte.</p>${B.paiement ? '</details>' : ''}`;
+      <button class="btn primary" id="pay" type="button" style="margin-top:12px">Payer par carte — ${eur(t.total)}</button>
+      <p class="note">Paiement sécurisé par Stripe. ${!t.papier ? 'Votre ebook vous est envoyé par mail, avec vos liens de téléchargement, dès le paiement validé.' : (envoi ? 'Votre adresse de livraison' : 'Vos coordonnées') + ' et une éventuelle dédicace vous seront demandées sur la page de paiement.' + (t.ebook ? ' L\'ebook vous est envoyé par mail dès le paiement.' : '')}</p>`;
     const pay = $('#pay');
     if (pay) pay.addEventListener('click', async () => {
       pay.disabled = true; pay.textContent = 'Ouverture du paiement…';
@@ -504,23 +488,10 @@ details.alt summary{cursor:pointer;text-decoration:underline}
         location.href = j.url;
       } catch (e) {
         pay.disabled = false; pay.textContent = 'Payer par carte — ' + eur(t.total);
-        toast('Le paiement par carte est indisponible : commandez par mail.');
-        const d = document.querySelector('details.alt'); if (d) d.open = true;
+        toast('Le paiement n\'a pas pu s\'ouvrir. Réessayez dans quelques minutes.');
       }
     });
     if ($('#modes')) $('#modes').addEventListener('change', e => { mode = e.target.value; try { localStorage.setItem('fmt-mode', mode); } catch (x) {} renderCart(); });
-    const f = $('#order');
-    Object.entries(client).forEach(([k,v]) => { if (f.elements[k]) f.elements[k].value = v; });
-    f.addEventListener('input', e => { client[e.target.name] = e.target.value; });
-    f.addEventListener('submit', e => {
-      e.preventDefault();
-      const d = Object.fromEntries(new FormData(f));
-      const lignes = ids.map(id => { const b = byId(id); return `- ${cart[id]} × ${b.titre}${b.sousTitre ? ' (' + b.sousTitre + ')' : ''} : ${eur(b.prixAuteur * cart[id])}`; }).join('\n');
-      const livr = (!t.papier ? '' : envoi ? `Envoi par la poste : ${eur(t.port)}\nAdresse :\n${d.adresse}` : `Remise en main propre (gratuite)${d.lieu ? '\nLieu souhaité : ' + d.lieu : ''}`)
-        + (t.ebook ? (t.papier ? '\n' : '') + 'Ebook : à recevoir par mail' : '');
-      const corps = `Bonjour,\n\nJe souhaite commander :\n${lignes}\n\nLivres : ${eur(t.livres)}\n${livr}\nTOTAL : ${eur(t.total)}\n\nNom : ${d.nom}\nE-mail : ${d.email}${d.tel ? '\nTéléphone : ' + d.tel : ''}\n${d.message ? '\nMessage : ' + d.message + '\n' : ''}\nMerci de m'envoyer le lien de paiement.\n`;
-      location.href = `mailto:${B.contact}?subject=${encodeURIComponent('Commande de livres — ' + d.nom)}&body=${encodeURIComponent(corps)}`;
-    });
   }
   $('#cartBody').addEventListener('click', e => {
     const q = e.target.closest('[data-q]'); if (q) setQty(q.dataset.q, cart[q.dataset.q] + Number(q.dataset.d));
